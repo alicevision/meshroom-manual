@@ -1,5 +1,5 @@
 [![CC BY-SA 4.0](https://img.shields.io/badge/license-CC%20BY--SA%204.0-blue.svg?style=flat-square)](https://creativecommons.org/licenses/by-sa/4.0/)
-[![language: ReStructuredText](https://img.shields.io/badge/language-RST-black.svg?style=flat-square)](http://docutils.sourceforge.net/docs/user/rst/quickref.html)
+[![language: MyST Markdown](https://img.shields.io/badge/language-MyST%20Markdown-black.svg?style=flat-square)](https://myst-parser.readthedocs.io/)
 
 # About
 
@@ -12,7 +12,7 @@ See [Project ToDo](https://github.com/alicevision/meshroom-manual/projects) for 
 
 # How to contribute
 
--   make yourself familiar with ReStructuredText and Sphinx
+-   pages are written in [MyST Markdown](https://myst-parser.readthedocs.io/) (Markdown with Sphinx directives) and built with Sphinx
 -   do not make any changes to the general structure (yet)
 -   open an Issue for questions
 
@@ -24,28 +24,20 @@ We could use some help with:
 # How to Build
 
 - install Python 3
-- install a latex package
-- install pip and the rtd theme
-```bash 
+- install the requirements:
+```bash
 pip install -r requirements.txt
 ```
+- from the `meshroom-manual` directory, run `make html`, then open `build/html/index.html`
 
--   in your cli, navigate to the `meshroom-manual` directory
--   type `make html` (this will re-/build the html doc)
-
-For other build methods read the sphinx documentation.
+The PDF is built by Read the Docs (it needs a LaTeX install locally: `make latexpdf`).
 
 # FAQ
 
-**Why Restructured Text?**
+**How to edit and preview MyST Markdown?**
 
--   can be converted to various formats, including html and pdf using Sphinx
-
-**How to edit and preview Restructured Text?**
-
--   You can use [Atom](https://atom.io/) with the [RestructuredText Preview Pandoc](https://atom.io/packages/rst-preview-pandoc) Plugin
--   [Typora](https://www.typora.io) is a friendly editor
--   [Visual Studio Code](https://code.visualstudio.com) with the [reStructuredText](https://marketplace.visualstudio.com/items?itemName=lextudio.restructuredtext) extension 
+-   [Visual Studio Code](https://code.visualstudio.com) with the [MyST-Markdown](https://marketplace.visualstudio.com/items?itemName=ExecutableBookProject.myst-highlight) extension
+-   or run `make html` and refresh the page in your browser
 
 **Release versions**
 

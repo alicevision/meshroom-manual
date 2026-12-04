@@ -23,7 +23,7 @@ extensions = [
 autosectionlabel_prefix_document = True
 
 source_suffix = {'.rst': 'restructuredtext', '.md': 'markdown'}
-myst_enable_extensions = ['colon_fence', 'deflist']
+myst_enable_extensions = ['colon_fence', 'deflist', 'substitution']
 bibtex_bibfiles = ['refs.bib']
 exclude_patterns = ['_build', '.claude']
 
