@@ -39,7 +39,7 @@ source_suffix = {'.rst': 'restructuredtext', '.md': 'markdown'}
 myst_enable_extensions = ['colon_fence', 'deflist', 'substitution']
 bibtex_bibfiles = ['refs.bib']
 # Node notes are included into generated node pages, not standalone pages.
-exclude_patterns = ['_build', '.claude', 'feature-documentation/nodes/notes']
+exclude_patterns = ['_build', '.claude', 'node-reference/notes']
 
 # -- HTML ---------------------------------------------------------------------
 html_theme = 'furo'

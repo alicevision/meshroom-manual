@@ -8,17 +8,17 @@
 
 ## Nodes
 
-01. {doc}`/feature-documentation/nodes/CameraInit`
-02. {doc}`/feature-documentation/nodes/PanoramaPrepareImages`
-03. {doc}`/feature-documentation/nodes/LdrToHdrSampling`
-04. {doc}`/feature-documentation/nodes/LdrToHdrCalibration`
-05. {doc}`/feature-documentation/nodes/LdrToHdrMerge`
-06. {doc}`/feature-documentation/nodes/FeatureExtraction`
-07. {doc}`/feature-documentation/nodes/PanoramaInit`
-08. {doc}`/feature-documentation/nodes/ImageMatching`
-09. {doc}`/feature-documentation/nodes/FeatureMatching`
-10. {doc}`/feature-documentation/nodes/PanoramaEstimation`
-11. {doc}`/feature-documentation/nodes/SfMTransform`
-12. {doc}`/feature-documentation/nodes/PanoramaWarping`
-13. {doc}`/feature-documentation/nodes/PanoramaCompositing`
-14. {doc}`/feature-documentation/nodes/ImageProcessing`
+01. {doc}`/node-reference/CameraInit`
+02. {doc}`/node-reference/PanoramaPrepareImages`
+03. {doc}`/node-reference/LdrToHdrSampling`
+04. {doc}`/node-reference/LdrToHdrCalibration`
+05. {doc}`/node-reference/LdrToHdrMerge`
+06. {doc}`/node-reference/FeatureExtraction`
+07. {doc}`/node-reference/PanoramaInit`
+08. {doc}`/node-reference/ImageMatching`
+09. {doc}`/node-reference/FeatureMatching`
+10. {doc}`/node-reference/PanoramaEstimation`
+11. {doc}`/node-reference/SfMTransform`
+12. {doc}`/node-reference/PanoramaWarping`
+13. {doc}`/node-reference/PanoramaCompositing`
+14. {doc}`/node-reference/ImageProcessing`
