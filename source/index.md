@@ -19,47 +19,63 @@ framework.
 AliceVision is a Photogrammetric Computer Vision Framework which provides 3D Reconstruction and Camera Tracking algorithms. AliceVision comes up with strong software basis and state-of-the-art computer vision algorithms that can be tested, analyzed and reused. The project is a result of collaboration between academia and industry to provide cutting-edge algorithms with the robustness and the quality required for production usage.
 
 ```{toctree}
-:caption: First Steps
+:caption: Getting started
 :hidden: true
 :maxdepth: 2
 
-first-steps/install/index.rst
-first-steps/test/index.rst
+getting-started/requirements
+getting-started/install/index
+getting-started/first-reconstruction
 ```
 
 ```{toctree}
-:caption: Feature Documentation
+:caption: User guide
 :hidden: true
 :maxdepth: 2
 
-feature-documentation/gui/index.rst
-feature-documentation/core/index.rst
-feature-documentation/cmd/index.rst
+user-guide/index
+```
+
+```{toctree}
+:caption: Pipelines
+:hidden: true
+:maxdepth: 2
+
+pipelines/index
+```
+
+```{toctree}
+:caption: Command line
+:hidden: true
+:maxdepth: 2
+
+command-line/index
+```
+
+```{toctree}
+:caption: Rendering farms
+:hidden: true
+:maxdepth: 2
+
+rendering-farms/submitters
+```
+
+```{toctree}
+:caption: Node reference
+:hidden: true
+:maxdepth: 2
+
 node-reference/index
 ```
 
 ```{toctree}
-:caption: Guides
+:caption: Help
 :hidden: true
 :maxdepth: 2
 
-tutorials/tutorials
 capturing/capturing
-```
-
-```{toctree}
-:caption: More
-:hidden: true
-:maxdepth: 2
-
-more/more
-```
-
-```{toctree}
-:hidden: true
-:maxdepth: 2
-
 faq/faq
+more/more
 ```
 
 ```{toctree}
@@ -68,7 +84,6 @@ faq/faq
 :maxdepth: 2
 
 references/zreferences
-
 glossary/glossary
 ```
 

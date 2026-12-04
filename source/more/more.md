@@ -7,5 +7,6 @@ view-edit/view-edit
 share/share
 print/print
 tethering/tethering
+sketchfab/sketchfab
 related-projects/related-projects
 ```

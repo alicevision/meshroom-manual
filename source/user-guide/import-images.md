@@ -16,6 +16,6 @@ If the import still fails, your camera is not in the database or your image file
 ```{toctree}
 :maxdepth: 2
 
-augment-reconstruction.rst
-live-reconstruction.rst
+augment-reconstruction
+live-reconstruction
 ```
