@@ -11,3 +11,6 @@ venv/
 
 # Node reference pages, generated at build time (notes/ is hand-written and tracked)
 source/node-reference/*.md
+
+# Generated files during compilation
+*.pyc
