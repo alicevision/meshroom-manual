@@ -1,21 +1,18 @@
 name: Continuous Integration
 
-on: 
-    - pull_request
+on:
+  push:
+    branches: [develop]
+  pull_request:
 
 jobs:
-    docs:
-        runs-on: ubuntu-latest
-
-        steps:
-        - uses: actions/checkout@v3
-        
-        - name: Setup TeX Live
-          uses: teatimeguest/setup-texlive-action@v3
-          with:
-            package-file:  |
-              ci/texlive/texlive_packages
-        - name: Sphinx Action
-          uses: ammaraskar/sphinx-action@master
-          with:
-            docs-folder: "."
+  docs:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      # -W: warnings fail the build (broken references, missing toctree entries).
+      - run: sphinx-build -W --keep-going -b html source build/html
