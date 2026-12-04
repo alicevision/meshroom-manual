@@ -8,3 +8,6 @@ venv/
 .idea/
 .claude/
 .mcp.json
+
+# Node reference pages, generated at build time (notes/ is hand-written and tracked)
+source/feature-documentation/nodes/*.md
