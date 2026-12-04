@@ -1,46 +1,77 @@
 [![CC BY-SA 4.0](https://img.shields.io/badge/license-CC%20BY--SA%204.0-blue.svg?style=flat-square)](https://creativecommons.org/licenses/by-sa/4.0/)
 [![language: MyST Markdown](https://img.shields.io/badge/language-MyST%20Markdown-black.svg?style=flat-square)](https://myst-parser.readthedocs.io/)
 
-# About
+# Meshroom Manual
 
-Read the latest version on https://meshroom-manual.readthedocs.io/en/latest/ 
-download the PDF from https://readthedocs.org/projects/meshroom-manual/downloads/
+User manual for [Meshroom](https://github.com/alicevision/Meshroom).
 
-**This is documentation is work in progress.**
+- Read it online: https://meshroom-manual.readthedocs.io/en/latest/
+- Download the PDF: https://readthedocs.org/projects/meshroom-manual/downloads/
 
-See [Project ToDo](https://github.com/alicevision/meshroom-manual/projects) for details.
+The manual is being reworked for Meshroom 2026: some pages still describe older versions.
 
-# How to contribute
+## Build
 
--   pages are written in [MyST Markdown](https://myst-parser.readthedocs.io/) (Markdown with Sphinx directives) and built with Sphinx
--   do not make any changes to the general structure (yet)
--   open an Issue for questions
+Requires Python 3.11 or newer, and git (the first build downloads the node descriptions, see [Node reference](#node-reference)).
+
+```bash
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+make html
+```
+
+Open `build/html/index.html` in a browser. Run `make html` again after each change and refresh the page.
+
+The PDF is built by Read the Docs. To build it locally you also need a LaTeX installation, then run `make latexpdf`.
+
+## Test
+
+Run the same check as the CI before opening a pull request:
+
+```bash
+make html SPHINXOPTS="-W --keep-going"
+```
+
+`-W` turns every warning into an error: broken links between pages, pages missing from the table of contents, invalid Markdown directives. The build must finish without any warning.
+
+To also check external links (slower, needs network):
+
+```bash
+make linkcheck
+```
+
+## Node reference
+
+The pages in `source/feature-documentation/nodes/` are generated at every build by the Sphinx extension `source/_ext/node_reference.py`, from the node descriptions in the [Meshroom](https://github.com/alicevision/Meshroom) and [AliceVision](https://github.com/alicevision/AliceVision) repositories. They are not committed.
+
+- **Sources:** the repositories and commits are set in `node_reference_sources` in `source/conf.py`. Update both commits to the release tags when documenting a new Meshroom release.
+- **Download:** the first build downloads the node descriptions (about 10 MB) into `build/node-sources/`. Later builds reuse them.
+- **Local checkouts:** to build from your own Meshroom or AliceVision checkout instead (for example to document unreleased changes), set `MESHROOM_SRC` and/or `ALICEVISION_SRC`:
+  ```bash
+  MESHROOM_SRC=../Meshroom ALICEVISION_SRC=../AliceVision make html
+  ```
+- **Hand-written notes:** add `source/feature-documentation/nodes/notes/<NodeName>.md`. It is included at the end of that node's page.
+
+## Repository layout
+
+| Path | Content |
+|---|---|
+| `source/` | Manual pages (MyST Markdown), images and Sphinx configuration (`conf.py`) |
+| `source/feature-documentation/nodes/` | Node reference, generated at build time (only the hand-written `notes/` are committed) |
+| `source/_static/` | Logo, animated banner and custom CSS for the HTML theme |
+| `source/_ext/` | Sphinx extension generating the node reference |
+| `.github/workflows/` | CI: builds the manual on every pull request |
+| `.readthedocs.yaml` | Read the Docs build (HTML and PDF) |
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), and [AGENTS.md](AGENTS.md) for commit rules. Open an issue for questions.
 
 We could use some help with:
-- optimizing the formatting for pdf&html
 - checking grammar and spelling, fixing typos
-- anything listed here https://github.com/alicevision/meshroom-manual/projects
+- updating pages and screenshots for Meshroom 2026
 
-# How to Build
+## Versions
 
-- install Python 3
-- install the requirements:
-```bash
-pip install -r requirements.txt
-```
-- from the `meshroom-manual` directory, run `make html`, then open `build/html/index.html`
-
-The PDF is built by Read the Docs (it needs a LaTeX install locally: `make latexpdf`).
-
-# FAQ
-
-**How to edit and preview MyST Markdown?**
-
--   [Visual Studio Code](https://code.visualstudio.com) with the [MyST-Markdown](https://marketplace.visualstudio.com/items?itemName=ExecutableBookProject.myst-highlight) extension
--   or run `make html` and refresh the page in your browser
-
-**Release versions**
-
-Format: v00.00.000
-
-Example: v19.02.001 doc for Meshroom 2019.2, update 001
+Tags follow the Meshroom release they document, for example `v2026.1`.
