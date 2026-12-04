@@ -1,6 +1,11 @@
 # Sphinx configuration for the Meshroom manual.
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent / '_ext'))
+
 project = 'Meshroom'
 author = 'Meshroom Contributors'
 copyright = '2018-2026, Meshroom Contributors. This work is licensed under a CC-BY-SA 4.0 International license.'
@@ -17,7 +22,15 @@ extensions = [
     'sphinxcontrib.bibtex',
     'sphinx_copybutton',
     'sphinx_design',
+    'node_reference',
 ]
+
+# Repositories and commits the node reference is generated from (see _ext/node_reference.py).
+# Update both commits to the release tags when documenting a new Meshroom release.
+node_reference_sources = {
+    'meshroom': ('https://github.com/alicevision/Meshroom.git', 'cb981eaa1f70234d216b8692e74d3e528d3e2bfd'),
+    'alicevision': ('https://github.com/alicevision/AliceVision.git', '659b330303b6a19b64760486b1329d5423029fba'),
+}
 
 # Section labels are '<doc path>:<title>' so identical titles on different pages don't clash.
 autosectionlabel_prefix_document = True
@@ -25,7 +38,7 @@ autosectionlabel_prefix_document = True
 source_suffix = {'.rst': 'restructuredtext', '.md': 'markdown'}
 myst_enable_extensions = ['colon_fence', 'deflist', 'substitution']
 bibtex_bibfiles = ['refs.bib']
-# Node notes are included into node pages, not standalone pages.
+# Node notes are included into generated node pages, not standalone pages.
 exclude_patterns = ['_build', '.claude', 'feature-documentation/nodes/notes']
 
 # -- HTML ---------------------------------------------------------------------
