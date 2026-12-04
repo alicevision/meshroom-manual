@@ -7,8 +7,8 @@ For Global SfM use the GlobalSfM node.
 
 
 ### Point cloud density
-Based on the number of features extracted from {doc}`feature extraction </feature-documentation/nodes/FeatureExtraction>`
-and then matched in {doc}`feature matching </feature-documentation/nodes/FeatureMatching>`.
+Based on the number of features extracted from {doc}`feature extraction </node-reference/FeatureExtraction>`
+and then matched in {doc}`feature matching </node-reference/FeatureMatching>`.
 
 ### Use Rig Constraint
 Add support for rig of cameras. This information is used as a new constraint in the SfM.
