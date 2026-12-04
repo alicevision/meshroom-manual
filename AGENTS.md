@@ -34,6 +34,7 @@ The first build needs network access to download the node descriptions; see the 
 - Prefer the smallest change that fully solves the problem. Do not add dependencies, options or abstractions that are not needed.
 - Pin exact versions in `requirements.txt` files.
 - Write pages in MyST Markdown, one sentence per line (see CONTRIBUTING.md for conventions).
+- Moving or renaming a page changes its URL: add the old path to `redirects` in `source/conf.py`.
 
 ## Keep files up to date
 
