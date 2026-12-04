@@ -5,7 +5,7 @@ ImageMatchingMultiSfM
 
 This node can combine image matching between two input SfMData.
 
-Used for :ref:`live-reconstruction` and :ref:`augment-reconstruction`.
+Used for :doc:`/feature-documentation/gui/image-gallery/live-reconstruction` and :doc:`/feature-documentation/gui/image-gallery/augment-reconstruction`.
 
 Settings
 

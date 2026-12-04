@@ -1,7 +1,15 @@
 Meshroom Manual
 ===============
 
-.. image:: mr_logo.jpg
+.. only:: html
+
+   .. image:: _static/meshroom-anim-once.gif
+      :class: hero
+      :alt: Meshroom
+
+.. only:: latex
+
+   .. image:: mr_logo.jpg
 
 Meshroom is a free, open-source 3D Reconstruction Software based on the
 `AliceVision <https://github.com/alicevision/AliceVision>`_
@@ -37,7 +45,6 @@ AliceVision is a Photogrammetric Computer Vision Framework which provides 3D Rec
 
    tutorials/tutorials
    capturing/capturing
-   building/building
 
 .. toctree::
    :maxdepth: 2

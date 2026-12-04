@@ -4,7 +4,7 @@ Test Meshroom
 .. toctree::
    :maxdepth: 3
    
-   reconstruction-eval/index.rst
+   reconstruction-eval/reconstruction-eval.rst
 
 For your first reconstruction in Meshroom, download the `Monstree Image
 Dataset <https://github.com/alicevision/dataset_monstree>`__. You can

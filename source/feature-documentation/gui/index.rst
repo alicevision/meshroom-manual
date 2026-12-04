@@ -1,19 +1,6 @@
 Graphical User Interface Features
 =================================
 
-.. toctree::
-   :maxdepth: 1
-   :hidden:
-
-   add-images/add-images
-   reconstruction-start/reconstruction-start
-   3dviewer/3dviewer
-   augment-reconstruction/augment-reconstruction
-   live-reconstruction/live-reconstruction
-   external-reconstruction/external-reconstruction
-   advanced-node/advanced-node
-   import-old/import-old
-
 When you first start Meshroom, two windows open:
 
 * the Command-line interface window (You can ignore or minimize this window. Do not close this window or Meshroom will terminate).
@@ -59,3 +46,4 @@ You can grab a Pane border |cursor2| and move it to change the **pane** size.
    graph-editor.rst
    2dviewer.rst
    3dviewer.rst
+   import-old.rst

@@ -2,5 +2,8 @@
 build/
 source/_build/
 
-# IDE configs
+# Local environments and IDE / tool configs
+venv/
 .vscode/
+.idea/
+.claude/

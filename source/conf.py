@@ -1,122 +1,73 @@
-# Configuration file for the Sphinx documentation builder.
-#
-# This file only contains a selection of the most common options. For a full
-# list see the documentation:
-# http://www.sphinx-doc.org/en/master/config
-
-# -- Path setup --------------------------------------------------------------
-
-# If extensions (or modules to document with autodoc) are in another directory,
-# add these directories to sys.path here. If the directory is relative to the
-# documentation root, use os.path.abspath to make it absolute, like shown here.
-#
-# import os
-# import sys
-# sys.path.insert(0, os.path.abspath('.'))
-
-
-# -- Project information -----------------------------------------------------
-
-import sphinx
-
-#after doing the `pip install sphinx_rtd_theme`with the Sphinx's version of Python
-import sphinx_rtd_theme
-
-# The master toctree document.
-master_doc = 'index'
+# Sphinx configuration for the Meshroom manual.
+# https://www.sphinx-doc.org/en/master/usage/configuration.html
 
 project = 'Meshroom'
-copyright = '2021. This work is licensed under a CC-BY-SA 4.0 International license.'
 author = 'Meshroom Contributors'
+copyright = '2018-2026, Meshroom Contributors. This work is licensed under a CC-BY-SA 4.0 International license.'
 
-# The full version, including alpha/beta/rc tags
-version = 'v2023.1'
-release = 'v2023.1.0'
+# Single source for the documented Meshroom release.
+release = '2026.1'
+version = release
 
+root_doc = 'index'
 
-# -- General configuration ---------------------------------------------------
+extensions = [
+    'myst_parser',
+    'sphinx.ext.autosectionlabel',
+    'sphinxcontrib.bibtex',
+    'sphinx_copybutton',
+    'sphinx_design',
+]
 
-# Add any Sphinx extension module names here, as strings. They can be
-# extensions coming with Sphinx (named 'sphinx.ext.*') or your custom
-# ones.
-extensions = ['sphinx.ext.autodoc', 'sphinx.ext.autosectionlabel', 'sphinx_rtd_theme', 'sphinxcontrib.bibtex']
+# Section labels are '<doc path>:<title>' so identical titles on different pages don't clash.
+autosectionlabel_prefix_document = True
+
+source_suffix = {'.rst': 'restructuredtext', '.md': 'markdown'}
+myst_enable_extensions = ['colon_fence', 'deflist']
 bibtex_bibfiles = ['refs.bib']
-sphinxVersion = sphinx.version_info
-if(sphinxVersion[0] <= 1 and sphinxVersion[1] <= 8) :
-	extensions.append('sphinx.ext.pngmath')
-else:
-	extensions.append('sphinx.ext.imgmath')
+exclude_patterns = ['_build', '.claude']
 
+# -- HTML ---------------------------------------------------------------------
+html_theme = 'furo'
+html_title = f'Meshroom {release} Manual'
+html_logo = '_static/meshroom.svg'
+html_favicon = '_static/meshroom.svg'
+html_static_path = ['_static']
+html_css_files = ['custom.css']
+html_theme_options = {
+    # Meshroom brand blues, from meshroom/ui/img/meshroom.svg.
+    'light_css_variables': {
+        'color-brand-primary': '#0071bc',
+        'color-brand-content': '#0071bc',
+    },
+    'dark_css_variables': {
+        'color-brand-primary': '#3dbff6',
+        'color-brand-content': '#3dbff6',
+    },
+    'source_repository': 'https://github.com/alicevision/meshroom-manual/',
+    'source_branch': 'develop',
+    'source_directory': 'source/',
+    'footer_icons': [{
+        'name': 'GitHub',
+        'url': 'https://github.com/alicevision/Meshroom',
+        'html': '<svg fill="currentColor" viewBox="0 0 16 16" height="1em" width="1em"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>',
+        'class': '',
+    }],
+}
 
-# Add any paths that contain templates here, relative to this directory.
-templates_path = ['_templates']
-
-# List of patterns, relative to source directory, that match files and
-# directories to ignore when looking for source files.
-# This pattern also affects html_static_path and html_extra_path.
-exclude_patterns = []
-
-
-# -- Options for HTML output -------------------------------------------------
-
-# The theme to use for HTML and HTML Help pages.  See the documentation for
-# a list of builtin themes. sphinx_rtd_theme - search broken, table not soft break
-#
-#html_theme = 'default'
-html_theme = 'sphinx_rtd_theme'
-
-# Add any paths that contain custom static files (such as style sheets) here,
-# relative to this directory. They are copied after the builtin static files,
-# so a file named "default.css" will overwrite the builtin "default.css".
-#html_static_path = ['_static']
-html_static_path = []
-
-# The name of an image file (relative to this directory) to place at the top
-# of the sidebar.
-# html_logo = "mr_logo.png"
-
-# Latex/PDF generation Config
-# Based on hints from:
-# - https://stackoverflow.com/questions/54147210/how-to-add-copyright-notice-to-sphinx-generated-latex-documentation
-# - https://www.sphinx-doc.org/en/master/latex.html
-# - https://stackoverflow.com/questions/9745854/sphinx-pdf-themes
-# - https://digitalsuperpowers.com/blog/2019-02-16-publishing-ebook.html
-# - https://github.com/sphinx-doc/sphinx/pull/5850
-
-latex_contents = r'''
-    \setupHeadFootForFrontMatter
-    \formattoc
-    \maketitle
-    \signaturepage
-    \revisionhistory
-    \tableofcontents
-    \clearpage
-    \listoffigures
-    \clearpage
-    \listoftables
-    \clearpage
-    \setupHeadFootForText
-    \pagenumbering{arabic}
-    \pagestyle{plain}
-'''
-
-
+# -- LaTeX / PDF --------------------------------------------------------------
 latex_elements = {
-    'fontpkg': r'''
-\usepackage{lmodern}
-''',
+    'fontpkg': r'\usepackage{lmodern}',
     'preamble': r'''
 \newcommand\sphinxbackoftitlepage{%
 \vspace*{\fill}
 \begin{center}
-''' + u"\u00A9 " + copyright + r''' \\
+''' + '© ' + copyright + r''' \\
 Revision: ''' + release + r''' \\
 \url{https://alicevision.org}
 \end{center}
 \vspace*{\fill}
 }
-'''
+''',
 }
-
-
 latex_show_urls = 'footnote'
