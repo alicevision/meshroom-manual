@@ -30,7 +30,7 @@ myst:
       ```
 ---
 
-# Graphical User Interface Features
+# GUI User Guide
 
 When you first start Meshroom, two windows open:
 

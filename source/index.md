@@ -34,38 +34,10 @@ getting-started/first-reconstruction
 :maxdepth: 2
 
 user-guide/index
-```
-
-```{toctree}
-:caption: Pipelines
-:hidden: true
-:maxdepth: 2
-
-pipelines/index
-```
-
-```{toctree}
-:caption: Command line
-:hidden: true
-:maxdepth: 2
-
-command-line/index
-```
-
-```{toctree}
-:caption: Rendering farms
-:hidden: true
-:maxdepth: 2
-
-rendering-farms/submitters
-```
-
-```{toctree}
-:caption: Node reference
-:hidden: true
-:maxdepth: 2
-
 node-reference/index
+rendering-farms/submitters
+pipelines/index
+command-line/index
 ```
 
 ```{toctree}
