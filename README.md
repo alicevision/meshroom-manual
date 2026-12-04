@@ -51,6 +51,7 @@ The pages in `source/feature-documentation/nodes/` are generated at every build 
   ```bash
   MESHROOM_SRC=../Meshroom ALICEVISION_SRC=../AliceVision make html
   ```
+- **Clean up:** `make clean` deletes the build folder and the generated pages, leaving only `notes/` in `source/feature-documentation/nodes/`.
 - **Hand-written notes:** add `source/feature-documentation/nodes/notes/<NodeName>.md`. It is included at the end of that node's page.
 
 ## Repository layout
