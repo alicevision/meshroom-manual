@@ -8,7 +8,7 @@ The user manual of [Meshroom](https://github.com/alicevision/Meshroom), publishe
 
 - Pages are [MyST Markdown](https://myst-parser.readthedocs.io/) in `source/`, built with Sphinx and the Furo theme.
 - `source/conf.py` holds the Sphinx configuration, including the documented Meshroom version (`release`).
-- `source/feature-documentation/nodes/*.md` is generated at every build by the Sphinx extension `source/_ext/node_reference.py`, from the Meshroom and AliceVision commits set in `node_reference_sources` in `conf.py`. These pages are git-ignored: never edit or commit them. Change the extension, or the hand-written notes in `source/feature-documentation/nodes/notes/<Node>.md`.
+- `source/node-reference/*.md` is generated at every build by the Sphinx extension `source/_ext/node_reference.py`, from the Meshroom and AliceVision commits set in `node_reference_sources` in `conf.py`. These pages are git-ignored: never edit or commit them. Change the extension, or the hand-written notes in `source/node-reference/notes/<Node>.md`.
 - The manual is being reworked for Meshroom 2026. Some pages still describe older versions.
 
 ## Build and test

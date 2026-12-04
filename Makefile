@@ -16,7 +16,7 @@ help:
 # Also delete the node reference pages that each build generates into source/.
 clean:
 	@$(SPHINXBUILD) -M clean "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
-	rm -f $(SOURCEDIR)/feature-documentation/nodes/*.md
+	rm -f $(SOURCEDIR)/node-reference/*.md
 
 # Catch-all target: route all unknown targets to Sphinx using the new
 # "make mode" option.  $(O) is meant as a shortcut for $(SPHINXOPTS).
