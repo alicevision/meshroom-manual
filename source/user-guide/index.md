@@ -61,10 +61,12 @@ You can grab a Pane border {{ cursor2 }} and move it to change the **pane** size
 ```{toctree}
 :maxdepth: 2
 
-image-gallery/index.rst
-start.rst
-graph-editor.rst
-2dviewer.rst
-3dviewer.rst
-import-old.rst
+import-images
+start
+graph-editor
+2dviewer
+3dviewer
+nodes
+supported-formats
+import-old
 ```
