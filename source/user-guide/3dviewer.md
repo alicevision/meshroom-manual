@@ -5,7 +5,7 @@ The 3D Viewer shows the 3D results of the project: cameras, point clouds and mes
 To load the result of a node, double-click the node in the Graph Editor.
 For example, double-click `StructureFromMotion` to see the cameras and the sparse point cloud, or `Texturing` to see the textured mesh.
 
-You can also drag and drop 3D files into the viewer: Alembic (`.abc`), OBJ, PLY, STL, glTF, USD (`.usda`, `.usdc`) and SfMData files.
+You can also drag and drop 3D files into the viewer: cameras and points as Alembic (`.abc`), USD (`.usda`) or SfMData (`.sfm`) files, meshes as OBJ or GLB files, and depth maps as EXR files.
 
 ## Move around
 

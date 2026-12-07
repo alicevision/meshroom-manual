@@ -1,53 +1,53 @@
-# Supported Formats
+# Supported formats
 
-## Image File formats
+## Images
 
-**Supported file extensions of Images / Image Viewer:**
+Meshroom reads images with [OpenImageIO](https://github.com/AcademySoftwareFoundation/OpenImageIO).
 
-All image formats supported by the [OIIO library](https://github.com/OpenImageIO/oiio) such as:
+| Type | Extensions |
+|---|---|
+| Common | `.jpg`, `.jpeg`, `.png`, `.tif`, `.tiff`, `.webp`, `.bmp`, `.gif`, `.tga`, `.heic`, `.heif`, `.avif` |
+| HDR | `.exr`, `.hdr` |
+| RAW | `.cr2`, `.cr3`, `.nef`, `.arw`, `.dng`, `.raf`, `.rw2`, `.orf`, `.pef`, `.srw`, `.iiq`, and most other camera RAW formats |
+| Other | `.dpx`, `.cin`, `.jp2`, `.psd`, `.ppm`, `.sgi` and more |
 
-'.jpg', '.jpeg', '.tif', '.tiff', '.png', '.exr', '.rw2', '.cr2', '.nef', '.arw'.
+:::{tip}
+With RAW images, Meshroom can apply the color profile and the lens correction of the camera, if they are in the camera databases.
+To convert RAW images, use the **Raw Image Conversion** pipeline.
+:::
 
-can be imported to Meshroom. However there might be some unexpected behaviour when using RAW images.
+## Videos
 
-## Video File formats
+`.mp4`, `.mov`, `.avi`, `.mkv`, `.webm`, `.mpg`, `.mpeg`, `.m2v`, `.m4v`, `.wmv`, `.ogv`, `.ogg`, `.mxf`, `.qt`
 
-.avi', '.mov', '.qt', '.mkv', '.webm', '.mp4', '.mpg', '.mpeg', '.m2v', '.m4v', '.wmv', '.ogv', '.ogg', '.mxf'
+Each frame of a video is used as an image.
+For camera tracking, the `KeyframeSelection` node picks the frames to use.
 
-## Panoramas
+## 3D files
 
-panoramaInfoExtensions: '.xml'
+| Format | Read by Meshroom | Written by Meshroom |
+|---|---|---|
+| Alembic (`.abc`) | Cameras and points, in the 3D Viewer | Cameras and points (`ConvertSfMFormat`), animated cameras (`ExportAlembic`) |
+| USD (`.usda`) | Cameras and points, in the 3D Viewer | Cameras and points, meshes (`ExportUSD`, `ExportMeshUSD`) |
+| SfMData (`.sfm`, `.json`) | Cameras and points, in the 3D Viewer | Cameras and points |
+| OBJ (`.obj`) | Meshes, in the 3D Viewer | Meshes (`Texturing`, `MeshFiltering`...) |
+| glTF (`.gltf`, `.glb`) | Meshes (`.glb`), in the 3D Viewer | Meshes (`ConvertMesh`) |
+| FBX, STL, PLY | | Meshes (`ConvertMesh`) |
+| PLY | | Point clouds (`ConvertSfMFormat`) |
+| E57 | LiDAR scans (`ImportE57`) | |
+| COLMAP | | Cameras and points (`ExportColmap`) |
 
-## 3D File formats
+**SfMData** is the AliceVision description of a scene: cameras, their positions, and the 3D points.
+Most nodes read and write it.
+Meshroom uses USD (`.usda`) by default for it, and Alembic or JSON (`.sfm`) in older projects.
 
-```{eval-rst}
-.. csv-table::
-   :header: "Name", "Reference", "Description"
-   :widths: 15, 10, 30
+## Other files
 
-   "Alembic (.abc)", "`Alembic <http://www.alembic.io/>`_ ", "cloud_and_poses Alembic is a format for storing information about animated scenes after programmatic elements have been applied."
-   "OBJ", "", "OBJ is a very strict ASCII format for encoding vertices, points, faces and textures first introduced by Wavefront Technologies."
-   "PLY", "`PLY <https://people.sc.fsu.edu/~jburkardt/data/ply/ply.html>`_ ", "The Polygon File Format (or Stanford Triangle Format) has an ASCII representation and a binary representation. It is inspired by the OBJ format that allows the definition of arbitrary properties for every point. This allows an implementation to add arbitrary information to points including accuracy information, but not in any backward-compatible way. Camera information could be included in comments."
-   "SfM", "", ""
-```
-
-FBX support (paused) <https://github.com/alicevision/AliceVision/pull/174>
-
-Alembic is the preferred choice for intermediate storage of points clouds, because it is the only format that is already supported by all of the major 3d software packages.
-
-## Other file formats
-
-**.bin** denseReconstruction: The bin format is only useful to get the visibility information of each vertex (no color information)
-
-**.cal** calibration file
-
-**.desc** describer file
-
-**.EXR** OpenEXR image format: for depth map images
-
-**.txt** text file list to describer image parameters
-**.ini** A configuration file
-
-**.json** describes the used image dataset
-
-**.baf (sfm)** Bundle Adjustment File Export SfM data (Intrinsics/Poses/Landmarks)
+| File | Content |
+|---|---|
+| `.mg` | Meshroom project |
+| `.mgt` | Pipeline template |
+| `.exr` in a `DepthMap` folder | Depth maps, also viewable in the Image Viewer |
+| `.xml` | Motorized panoramic head file, for the panorama pipelines |
+| `.desc`, `.feat` | Feature points of an image |
+| `.txt` in a `FeatureMatching` folder | Matches between images |
