@@ -23,6 +23,7 @@ When a project is open, the main window shows the project in several panels.
    The bar under the menus shows the global progress.
    See {doc}`start`.
 3. **Plugin Manager**: install and update plugins.
+   See {doc}`plugins`.
 4. **Image Gallery**: the input images of the project.
    See {doc}`import-images`.
 5. **Image Viewer**: look at an image, or at the images computed by a node.
@@ -52,6 +53,7 @@ start
 2dviewer
 3dviewer
 other-panels
+plugins
 shortcuts
 nodes
 supported-formats

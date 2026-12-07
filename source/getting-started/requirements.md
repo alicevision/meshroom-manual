@@ -42,5 +42,5 @@ You can still use Meshroom without an NVIDIA GPU:
 
 :::{note}
 Some plugins have their own requirements, for example a GPU with a lot of memory for machine learning models.
-Check the plugin description in the Plugin Manager.
+Check the plugin description in the {doc}`Plugin Manager </user-guide/plugins>`.
 :::

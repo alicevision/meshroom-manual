@@ -23,7 +23,7 @@ Then import your images, save the project and compute it.
 
 The pipelines come from plugins.
 Meshroom includes the pipelines of AliceVision.
-Other plugins can add more pipelines.
+Other plugins can add more pipelines, see {doc}`plugins`.
 For a description of each pipeline, see {doc}`/pipelines/index`.
 
 If a category has many pipelines, click **Show remaining** to see all of them.
