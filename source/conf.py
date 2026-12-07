@@ -51,9 +51,9 @@ redirects = {
     'first-steps/install/getting-meshroom/platforms/linux': '/getting-started/install/linux.html',
     'first-steps/install/getting-meshroom/platforms/osx': '/getting-started/install/osx.html',
     'first-steps/install/getting-meshroom/platforms/docker': '/getting-started/install/docker.html',
-    'first-steps/install/getting-meshroom/platforms/google-colab': '/getting-started/install/google-colab.html',
+    'first-steps/install/getting-meshroom/platforms/google-colab': '/getting-started/install/index.html',
     'first-steps/test/index': '/getting-started/first-reconstruction.html',
-    'first-steps/test/reconstruction-eval/reconstruction-eval': '/getting-started/reconstruction-eval/reconstruction-eval.html',
+    'first-steps/test/reconstruction-eval/reconstruction-eval': '/getting-started/first-reconstruction.html',
     'feature-documentation/gui/index': '/user-guide/index.html',
     'feature-documentation/gui/image-gallery/index': '/user-guide/import-images.html',
     'feature-documentation/gui/image-gallery/augment-reconstruction': '/user-guide/import-images.html',
@@ -77,7 +77,7 @@ redirects = {
     'feature-documentation/cmd/statistics': '/command-line/statistics.html',
     'feature-documentation/cmd/newNodeType': '/command-line/newNodeType.html',
     'feature-documentation/core/submitters': '/rendering-farms/submitters.html',
-    'tutorials/sketchfab/sketchfab': '/more/sketchfab/sketchfab.html',
+    'tutorials/sketchfab/sketchfab': '/getting-started/first-reconstruction.html',
     'first-steps/install/index': '/getting-started/install/index.html',
     'first-steps/install/getting-meshroom/platforms/index': '/getting-started/install/index.html',
     'feature-documentation/core/index': '/user-guide/index.html',
@@ -85,6 +85,10 @@ redirects = {
     # Pages of features removed from Meshroom.
     'user-guide/augment-reconstruction': '/user-guide/import-images.html',
     'user-guide/live-reconstruction': '/user-guide/import-images.html',
+    # Outdated pages removed from the manual.
+    'getting-started/install/google-colab': '/getting-started/install/index.html',
+    'getting-started/reconstruction-eval/reconstruction-eval': '/getting-started/first-reconstruction.html',
+    'more/sketchfab/sketchfab': '/getting-started/first-reconstruction.html',
 }
 # Node pages of the previous manual. Nodes removed since then lead to the node reference index.
 OLD_NODE_PAGES = [

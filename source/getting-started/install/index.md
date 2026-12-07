@@ -21,7 +21,6 @@ windows
 linux
 osx
 docker
-google-colab
 ```
 
 ## From the sources

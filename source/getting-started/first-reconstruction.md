@@ -1,11 +1,5 @@
 # Test Meshroom
 
-```{toctree}
-:maxdepth: 3
-
-reconstruction-eval/reconstruction-eval
-```
-
 For your first reconstruction in Meshroom, download the [Monstree Image
 Dataset](https://github.com/alicevision/dataset_monstree). You can
 preview the Monstree model on
