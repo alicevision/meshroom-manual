@@ -1,38 +1,69 @@
 # 3D Viewer
 
-## Controls
+The 3D Viewer shows the 3D results of the project: cameras, point clouds and meshes.
 
-Rotate: left mouse
+To load the result of a node, double-click the node in the Graph Editor.
+For example, double-click `StructureFromMotion` to see the cameras and the sparse point cloud, or `Texturing` to see the textured mesh.
 
-Move:
+You can also drag and drop 3D files into the viewer: Alembic (`.abc`), OBJ, PLY, STL, glTF, USD (`.usda`, `.usdc`) and SfMData files.
 
-- left mouse + shift
-- middle mouse
-- double click
+## Move around
 
-Zoom: scroll wheel
+Click in the viewer first, so it receives the keyboard.
 
-Context menu: right mouse
+| Action | Mouse or key |
+|---|---|
+| Rotate | `Alt` + left drag |
+| Pan | `Alt` + middle drag |
+| Zoom | `Alt` + right drag, or mouse wheel |
+| Select a camera, or a survey point on a mesh | `Ctrl` + click |
+| Go to a camera, or center the view on a point of a mesh | `Ctrl` + `Shift` + click |
+| Top, bottom view | Numpad `8`, `2` |
+| Front, back view | Numpad `5`, `7` |
+| Left, right view | Numpad `4`, `6` |
+| Perspective or orthographic view | Numpad `.` |
+| Fit the view to the scene | `K` |
+| Reset the zoom | `Z` |
 
-Reset camera position: key f
+When you look through a camera, `Shift` + left drag pans the image and `Shift` + wheel zooms the image.
 
-Set render mode: keys 1 - 3
+Click the **?** button at the top right of the viewer to see this list in Meshroom.
 
-## Render Modes
+## Inspector
 
-Solid: mesh with no texture
+The inspector is on the right of the 3D Viewer.
 
-Wireframe: same as solid but edges are marked
+```{image} /images/user-guide/inspector3d.png
+:alt: Inspector of the 3D Viewer
+```
 
-Textured: mesh with texture
+The buttons at the top show or hide the grid, the axes and the bounding box.
 
-## Camera
+### Camera Properties
 
-Camera perspectives can be selected and synchronized with the selected image in the images pane.
-Image overlay can be enabled and opacity of the image overlay changed.
+The settings of the view: field of view (FOV), near and far planes, zoom.
 
-## Media Library
+### 3D Objects
 
-Multiple 3D files can be viewed at the same time using the media library.
-Visibility of files can controlled by clicking the button.
-Statistics relevant to the file can be shown.
+The list of loaded objects, grouped by type: SfM data, meshes, depth maps.
+Each row has buttons to:
+
+- show or hide the object.
+  `Ctrl` + click shows only this object.
+- show its advanced settings
+- **Fit Camera to Layer**: move the view to see the whole object
+- **Pickable**: allow clicking on the object
+- remove it from the viewer
+
+The advanced settings depend on the object:
+
+- **SfM data**: show the cameras, the points, the camera path; select a camera to **View Through Camera** and see its image on top of the scene.
+- **Meshes**: the shading (Shaded, Normal, Material, PBR), the display (Solid, Solid + Wireframe, Wireframe) and the opacity.
+
+## Bounding box
+
+Some nodes, such as `Meshing`, can limit the reconstruction to a box.
+When this option is on, the box appears in the 3D Viewer.
+
+- Drag a handle to move, rotate or scale the box, or to move one face.
+- Right-click a handle to reset the translation, rotation or scale.
