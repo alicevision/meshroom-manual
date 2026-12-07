@@ -1,291 +1,77 @@
-# Nodes
+# How nodes work
 
-Meshroom uses a nodes to control the reconstruction.
-A node represents a task that can be executed.
+A Meshroom project is a graph of nodes.
+Each node is one task, for example finding feature points or building a mesh.
 
 ## Attributes
 
-This is how we control what goes in the node and what comes out.
-There are many types of attributes that are used.
+The settings of a node are called **attributes**.
+
+- **Inputs** are the settings and the data the node reads.
+- **Outputs** are the results the node writes, usually files in its cache folder.
+
+You change the inputs in the {doc}`Node Editor <node-editor>`.
+Some inputs are **advanced**: they are hidden by default and are useful for experts or for testing.
 
 ## Edges
 
-File attributes can be connected.
-This represents a dependency for that node.
-If the output of node A and node B is connected to the input of node C,
-C will not be executed until A and B are successful.
-This makes it easy to set up complicated workflows.
+An edge connects an output of a node to an input of another node.
+The second node then uses the result of the first one, so it waits until the first one is computed.
 
-## Hashes
+A node runs only when all the nodes it needs are computed.
+This makes it easy to build complex graphs: Meshroom finds the order by itself.
 
-Every node has a hash based on its attributes.
-If an attribute that changes the output of the node is changed,
-that node will now have a different hash and so any previous computation done by this node will be invalid and so the progress is now gone.
-Any nodes that depend on this node will also change their hash because their file input attribute changed the directory which is based on the hash of the first node.
-And then that happens to any nodes that depend on those nodes and so on.
-Since all of the data is still stored in the cache folder under the previous hash,
-no time is lost if the attribute is changed back to the first value because the new hash will match the first hash.
+You can also connect two inputs, to share the same value between several nodes.
 
-## Files
+## Node types
 
-Every node has associated log(s), status(es) and statistics files.
-These allow the progress and performance of the process to be monitored.
+| Type | What it does | Examples |
+|---|---|---|
+| Compute node | Runs a computation and writes results in the cache folder. | `FeatureExtraction`, `Meshing` |
+| Input node | Holds the inputs of a pipeline, such as images or files. It does not compute anything. | `CameraInit`, `InputFile` |
+| Output node | Copies the results of a pipeline to a folder of your choice. | `CopyFiles` |
+| Inline node | Computes a small value, such as a file name, from other values. It has no cache folder and no log. | `PathJoin`, `StringJoin` |
+| Backdrop | A frame to organize the graph. It does not compute anything. | `Backdrop` |
 
-## API
+## Cache folder and unique id
 
-You can create custom nodes in python and make them available in Meshroom using the `MESHROOM_NODES_PATH` environment variable.
+Each node writes its results in its own folder: `MeshroomCache/<NodeType>/<unique id>/`.
 
-In a standard precompiled version of Meshroom, you can also directly add custom nodes in `lib/meshroom/nodes`.
-If the nodes are placed in a custom folder there should be a Python module (an `__init__.py` file is needed) in the folder for the nodes to be recognized by Meshroom, .
+The unique id is computed from the values of the inputs of the node.
+It also depends on the inputs of the nodes before it.
 
-To add a new node, you need to create a Python class that inherits from `desc.Node` or `desc.CommandLineNode`.
+- When you change an input, the id changes: the node and all the nodes after it must be computed again.
+- The old results are not deleted.
+  If you set the input back to its old value, the id is the same as before, and Meshroom finds the old results.
+- Two identical nodes, with the same inputs, share the same folder.
+  They are only computed once.
 
-### Naming
+Some inputs do not change the result, for example the level of the log messages.
+They do not change the id.
 
-Use UpperCamelCase for both the class (like normal) and the file.
-For example 'CameraInit.py' contains 'class CameraInit'
+To compute a node again without changing its settings, set an **Invalidation Message** in its **Notes** tab.
 
-### Node Type
+## Chunks
 
-```python
-from meshroom.core import desc
+Some nodes are split into **chunks**: each chunk processes a part of the data, for example a group of images.
+Locally, chunks are computed one after the other.
+On a {doc}`render farm </rendering-farms/submitters>`, they can be computed at the same time on different computers.
 
+The Log, Statistics and Status tabs of the Node Editor show the information of each chunk.
 
-class MyNode(desc.CommandLineNode):
-    command = 'myExecutable {allParams}'
+## Files of a node
 
-# or
+In the folder of each node, Meshroom writes:
 
-class MyNode(desc.Node):
-    def processChunk(self, chunk):
-        # code for the node to run goes here
+- the **results** of the node
+- the **log** of each chunk (`<chunk>.log`)
+- the **status** of each chunk (`<chunk>.status`): state, start and end time, computer
+- the **statistics** of each chunk (`<chunk>.statistics`): use of CPU, RAM and GPU
 
-    # optional
-    def stopProcess(self, chunk):
-        # code here runs when the stop button is clicked
-```
+## Versions and upgrades
 
-For `desc.CommandLineNode`, `{allParams}` is the name of the group.
-All parameters in this group will be added to the command in the form
-`--name value`.
-To add only the value to the command, use
-`{myParameterValue}`
-for a parameter called `myParameter`.
+Each node has a version.
+When a new version of Meshroom changes a node, projects saved with the old version show it as a compatibility node.
+See {doc}`import-old`.
 
-### Class variables
-
-#### Node
-
-`cpu`, `gpu`, `ram`:
-
-Used for submitters to be efficient in allocating resources.
-
-```{eval-rst}
-.. list-table::
-    :header-rows: 1
-
-    * - level
-      - value
-      - description
-    * - ``desc.Level.NONE``
-      - 0
-      - Does not use this resource.
-    * - ``desc.Level.NORMAL``
-      - 1
-      - Uses this resource but not much.
-    * - ``desc.Level.INTENSIVE``
-      - 2
-      - Uses a lot of this resource.
-```
-
-`size`:
-
-```{eval-rst}
-.. list-table::
-    :header-rows: 1
-
-    * - size
-      - description
-    * - ``desc.DynamicNodeSize``
-      - Expresses a dependency to an input attribute to define
-        the size of a Node in terms of individual tasks for parallelization.
-        If the attribute is a link to another node, Node's size will be the same as this connected node.
-        If the attribute is a ListAttribute, Node's size will be the size of this list.
-    * - ``desc.MultiDynamicNodeSize``
-      - Expresses dependencies to multiple input attributes to
-        define the size of a node in terms of individual tasks for parallelization.
-        Works as DynamicNodeSize and sum the sizes of each dependency.
-    * - ``desc.StaticNodeSize``
-      - Expresses a static Node size in terms of individual tasks for parallelization.
-```
-
-`parallelization`:
-`desc.Parallelization(blockSize)` defines a parallel task with a given block size.
-
-`documentation`:
-Text is displayed in the 'documentation' tab in the GUI.
-
-#### CommandLineNode
-
-`commandLine`:
-the command to execute
-
-`commandLineRange`:
-the command arguments for a range start and end for a parallelized node using `'{rangeStart}'` and `'{rangeBlockSize}'`
-
-#### Parameters
-
-2 class variables can be defined, `inputs` and `outputs`,
-both of which are of type list containing parameter objects.
-
-```{eval-rst}
-.. list-table:: General arguments (applies to all attributes)
-    :header-rows: 1
-
-    * - argument
-      - type
-      - default
-      - description
-    * - ``name``
-      - string
-      -
-      - The command line option or how the parameter will be accessed by ``chunk.node.myParameterName.value``.
-    * - ``label``
-      - string
-      -
-      - What it is called in the GUI.
-    * - ``description``
-      - string
-      -
-      - Description shown in the GUI.
-    * - ``value``
-      - depends
-      -
-      - Default value of an input attribute or value of output attribute.
-    * - ``uid``
-      - list
-      -
-      - Controls if the parameter effects the node hash.
-    * - ``group``
-      - string
-      - ``'allParams'``
-      - To control if it is added to the command line.
-    * - ``advanced``
-      - boolean
-      - ``False``
-      - To make it hidden by default in the GUI.
-    * - ``enabled``
-      - boolean
-      - ``True``
-      - Enabled by default but can be disabled if a criteria is met.
-```
-
-Extra arguments:
-
-```{eval-rst}
-.. list-table:: ``desc.ListAttribute``
-    :header-rows: 1
-
-    * - argument
-      - type
-      - default
-      - description
-    * - ``elementDesc``
-      - attribute description
-      -
-      - The attribute description of elements to store in that list.
-    * - ``joinChar``
-      - string
-      - ``' '``
-      - Character to join the attributes for the command line.
-```
-
-```{eval-rst}
-.. list-table:: ``desc.GroupAttribute``
-    :header-rows: 1
-
-    * - argument
-      - type
-      - default
-      - description
-    * - ``groupDesc``
-      - list (attribute descriptions)
-      -
-      - The description of the attributes composing this group.
-    * - ``joinChar``
-      - string
-      - ``' '``
-      - Character to join the attributes for the command line.
-```
-
-```{eval-rst}
-.. list-table:: ``desc.IntParam``, ``desc.FloatParam``
-    :header-rows: 1
-
-    * - argument
-      - type
-      - default
-      - description
-    * - ``range``
-      - tuple (int/float)
-      -
-      - (minimum, maximum, step)
-```
-
-```{eval-rst}
-.. list-table:: ``desc.ChoiceParam``
-    :header-rows: 1
-
-    * - argument
-      - type
-      - default
-      - description
-    * - ``values``
-      - tuple (string)
-      -
-      - Available values to choose from.
-    * - ``exclusive``
-      - boolean
-      -
-      - Can it only be one value at once?
-    * - ``joinChar``
-      - string
-      - ``' '``
-      - Character to join the selected attributes for the command line if not exclusive.
-```
-
-The following parameters have no extra arguments:
-`desc.File`,
-`desc.BoolParam`,
-`desc.StringParam`
-
-### Logging
-
-For `desc.CommandLineNode` the standard output will be sent to the log file.
-For `desc.Node` the logging is handled through `chunk.logManager` and `chunk.logger`.
-
-```python
-class MyNode(desc.Node):
-    def processChunk(self, chunk):
-        try:
-            chunk.logManager.start('debug')
-
-            chunk.logManager.makeProgressBar(100, 'this is a progress bar')
-            chunk.logManager.updateProgressBar(50) # progress bar half way
-
-            chunk.logger.debug('this is a debug log')
-            chunk.logger.info('this is an info log')
-            chunk.logger.warning('this is a warning log')
-            raise RuntimeError('this is an error log')
-        except Exception as e:
-            chunk.logger.error(e)
-            raise RuntimeError()
-        finally:
-            # required to unlock log file so that it can be deleted if required
-            chunk.logManager.end()
-```
-
-### Examples
-
-<https://github.com/alicevision/meshroom/blob/develop/meshroom/nodes/aliceVision/Publish.py>
-<https://github.com/alicevision/meshroom/blob/develop/meshroom/nodes/aliceVision/SketchfabUpload.py>
+To write your own nodes, see {doc}`writing-nodes`.

@@ -56,6 +56,7 @@ other-panels
 plugins
 shortcuts
 nodes
+writing-nodes
 supported-formats
 import-old
 ```
