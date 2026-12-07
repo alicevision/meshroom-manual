@@ -123,6 +123,7 @@ html_logo = '_static/meshroom.svg'
 html_favicon = '_static/meshroom.svg'
 html_static_path = ['_static']
 html_css_files = ['custom.css']
+html_js_files = ['image-zoom.js']
 html_theme_options = {
     # Meshroom brand blues, from meshroom/ui/img/meshroom.svg.
     'light_css_variables': {
