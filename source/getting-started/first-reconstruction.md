@@ -1,24 +1,94 @@
-# Test Meshroom
+# First reconstruction
 
-For your first reconstruction in Meshroom, download the [Monstree Image
-Dataset](https://github.com/alicevision/dataset_monstree). You can
-preview the Monstree model on
-[Sketchfab](https://sketchfab.com/models/92468cb8a14a42f39c6ab93d24c55926).
+This tutorial builds a textured 3D model from a set of photos.
+It takes about 15 to 45 minutes, depending on your computer.
 
-The Monstree dataset is known to work, so there should be no errors during the reconstruction.
-This might be different when using your own image dataset.
+## 1. Download the test images
 
-Import the images in Meshroom by dragging and dropping them in the Images pane (left).
-Alternatively, you can use the file dialog (File -> Import Images).
-There are different folders in the Monstree dataset: full (all images), mini6
-(6 images) and mini3 (3 images) to test out.
+Download the [Monstree dataset](https://github.com/alicevision/dataset_monstree).
+It is a set of photos of a tree trunk, known to give a good result.
 
-```{image} /images/test_monstree_example.jpg
+The dataset has three folders:
+
+| Folder | Images | Use it for |
+|---|---|---|
+| `full` | 41 | The full reconstruction |
+| `mini6` | 6 | A quick test |
+| `mini3` | 3 | A very quick test |
+
+## 2. Choose a pipeline
+
+Start Meshroom.
+The home page lists the pipelines you can start from.
+
+```{image} /images/getting-started/home-new-project.png
+:alt: New Project section of the home page
 ```
 
-Press the 'Start' button (top) to run the reconstruction pipeline.
-A progress bar will appear under the button.
-When the progress bar gets to the end, the reconstruction is done.
-This should take no more than 30 minutes on recent hardware.
-Double-click the 'Texturing' node to load the final 3D output into the viewer.
-Congratulations! You have successfully used Meshroom!
+Click a pipeline to create a new project from it:
+
+- **Photogrammetry** if you have an NVIDIA GPU.
+- **Photogrammetry Draft** if you do not have an NVIDIA GPU.
+  It is faster, but the model is less detailed.
+
+See {doc}`/pipelines/index` for the other pipelines.
+
+## 3. Import the images
+
+Drag and drop the images, or the folder that contains them, into the **Image Gallery** on the top left.
+You can also use **File > Import Images** (`Ctrl+I`).
+
+```{image} /images/getting-started/image-gallery.png
+:alt: Image Gallery with the Monstree images
+```
+
+The number of images is shown at the bottom of the gallery.
+A green icon on an image means its camera was recognized.
+See {doc}`/user-guide/import-images` if your images do not appear.
+
+## 4. Save the project
+
+Use **File > Save As** (`Ctrl+Shift+S`) to save the project, for example as `monstree.mg`.
+
+Meshroom writes all the results in a `MeshroomCache` folder, next to the project file.
+Pick a folder with enough free disk space.
+
+## 5. Start the computation
+
+Click the **Compute** button at the top of the window.
+
+```{image} /images/getting-started/compute-button.png
+:alt: Compute button
+```
+
+Each node of the graph runs in turn.
+A progress bar at the bottom of each node shows its state:
+
+- no color: not computed
+- cyan: waiting in the queue
+- orange: running
+- green: done
+- red: error
+- pink: stopped
+
+```{image} /images/getting-started/graph-computed.png
+:alt: Graph of the Photogrammetry Draft pipeline, all nodes computed
+```
+
+If a node fails, select it and open its **Log** tab in the **Node Editor** to see the error.
+See {doc}`/user-guide/start` for more details on computing.
+
+## 6. Look at the result
+
+When the `Texturing` node is green, double-click it.
+The textured model opens in the **3D Viewer**.
+
+The final files are in the `Texturing` folder of the cache.
+Right-click the node and select **Open Folder** to find them.
+The `CopyFiles` node at the end of the pipeline can copy them to a folder of your choice.
+
+## Next steps
+
+- Learn the interface in the {doc}`/user-guide/index`.
+- Read {doc}`/capturing/capturing` to take good photos of your own objects.
+- If the result is not good enough, see {doc}`/faq/reconstruction-parameters/reconstruction-parameters`.
