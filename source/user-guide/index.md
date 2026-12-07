@@ -1,69 +1,51 @@
----
-myst:
-  substitutions:
-    '01': |-
-      ```{image} /images/gui/01.jpg
-      ```
-    '02': |-
-      ```{image} /images/gui/02.jpg
-      ```
-    '03': |-
-      ```{image} /images/gui/03.jpg
-      ```
-    '04': |-
-      ```{image} /images/gui/04.jpg
-      ```
-    '05': |-
-      ```{image} /images/gui/05.jpg
-      ```
-    '06': |-
-      ```{image} /images/gui/06.jpg
-      ```
-    '07': |-
-      ```{image} /images/gui/07.jpg
-      ```
-    08: |-
-      ```{image} /images/gui/08.jpg
-      ```
-    cursor2: |-
-      ```{image} /images/gui/cursor2.jpg
-      ```
----
-
 # GUI User Guide
 
-When you first start Meshroom, two windows open:
+This guide explains the Meshroom interface.
+If you are new to Meshroom, start with the {doc}`/getting-started/first-reconstruction` tutorial.
 
-- the Command-line interface window (You can ignore or minimize this window. Do not close this window or Meshroom will terminate).
-- the main Graphical User Interface (GUI) with different panes:
+## Home page
 
-{{ 01 }} Menu bar: File / Edit / View / About
+When you start Meshroom, the home page opens.
+From there, you create a new project from a pipeline, or open a recent project.
+See {doc}`home-page`.
 
-{{ 02 }} Start/Pause/Stop/(Submit) *processing with progress bar below*
+## Main window
 
-{{ 03 }} Images *Pane*
+When a project is open, the main window shows the project in several panels.
 
-{{ 04 }} Image Viewer *Pane*
-
-{{ 05 }} 3D Viewer *Pane*
-
-{{ 06 }} Graph Editor *Pane*
-
-{{ 07 }} Graph Editor Properties *Pane*
-
-{{ 08 }} Cache Folder File Path *(where temp files and final results are stored)*
-
-```{image} /images/gui/gui.jpg
+```{image} /images/user-guide/workspace.png
+:alt: Main window of Meshroom with numbered parts
 ```
 
-You can grab a Pane border {{ cursor2 }} and move it to change the **pane** size.
+1. **Home button and menus**: go back to the home page, and open the File, Edit, View, Process and Help menus.
+   See {doc}`panels`.
+2. **Compute button**: compute all the nodes of the project.
+   The bar under the menus shows the global progress.
+   See {doc}`start`.
+3. **Plugin Manager**: install and update plugins.
+4. **Image Gallery**: the input images of the project.
+   See {doc}`import-images`.
+5. **Image Viewer**: look at an image, or at the images computed by a node.
+   See {doc}`2dviewer`.
+6. **3D Viewer**: look at the 3D results, such as cameras, point clouds and meshes.
+   See {doc}`3dviewer`.
+7. **Graph Editor**: the nodes of the project and their connections.
+   The other tabs of this area are the **Task Manager**, the **Script Editor** and the **Curve Editor**.
+   See {doc}`graph-editor`.
+8. **Node Editor**: the settings, logs and files of the selected node.
+9. **Status bar**: the cache folder of the project, and the latest messages.
+
+You can move, resize, close and float every panel.
+See {doc}`panels`.
 
 ```{toctree}
 :maxdepth: 2
 
+home-page
+panels
 import-images
-start
 graph-editor
+start
 2dviewer
 3dviewer
 nodes
