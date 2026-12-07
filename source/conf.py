@@ -11,7 +11,8 @@ author = 'Meshroom Contributors'
 copyright = '2018-2026, Meshroom Contributors. This work is licensed under a CC-BY-SA 4.0 International license.'
 
 # Single source for the documented Meshroom release.
-release = '2026.1'
+# 'develop' until Meshroom 2026.1 is released; then set it to the release number.
+release = 'develop'
 version = release
 
 root_doc = 'index'
