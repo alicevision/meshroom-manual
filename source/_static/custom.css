@@ -1,0 +1,15 @@
+/* Home-page hero: the animated banner, kept compact and uncropped. */
+img.hero {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  background: #0071bc; /* banner's own blue fills the letterbox */
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+}
+
+/* Sidebar: small icon next to the title instead of a full-width logo. */
+.sidebar-logo-container .sidebar-logo {
+  max-width: 64px;
+}
