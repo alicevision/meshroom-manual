@@ -4,3 +4,6 @@ furo==2025.12.19
 sphinxcontrib-bibtex==2.7.0
 sphinx-copybutton==0.5.2
 sphinx-design==0.8.0
+# Needed to import Meshroom node descriptions for the node reference (Qt is not needed).
+psutil==7.2.2
+pyseq==0.9.3

@@ -23,3 +23,8 @@
 
 - use Sphinx directives with colon fences, e.g. `:::{note}` ... `:::`
 - link to other pages with `{doc}` and a path from `source/`, e.g. ``{doc}`/faq/faq` ``
+
+# Before opening a pull request
+
+- run the test described in the [README](README.md#test): the build must finish without any warning
+- node pages are generated at build time: to change one, edit `source/_ext/node_reference.py` or its notes file, see [Node reference](README.md#node-reference)
