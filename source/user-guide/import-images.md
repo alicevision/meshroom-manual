@@ -12,10 +12,3 @@ If your images won't appear in the **Images** pane after you imported them, your
 Make sure the EXIF data contains all relevant camera information.
 If the import still fails, your camera is not in the database or your image files are not valid.
 :::
-
-```{toctree}
-:maxdepth: 2
-
-augment-reconstruction
-live-reconstruction
-```

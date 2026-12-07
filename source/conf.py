@@ -56,8 +56,8 @@ redirects = {
     'first-steps/test/reconstruction-eval/reconstruction-eval': '/getting-started/reconstruction-eval/reconstruction-eval.html',
     'feature-documentation/gui/index': '/user-guide/index.html',
     'feature-documentation/gui/image-gallery/index': '/user-guide/import-images.html',
-    'feature-documentation/gui/image-gallery/augment-reconstruction': '/user-guide/augment-reconstruction.html',
-    'feature-documentation/gui/image-gallery/live-reconstruction': '/user-guide/live-reconstruction.html',
+    'feature-documentation/gui/image-gallery/augment-reconstruction': '/user-guide/import-images.html',
+    'feature-documentation/gui/image-gallery/live-reconstruction': '/user-guide/import-images.html',
     'feature-documentation/gui/start': '/user-guide/start.html',
     'feature-documentation/gui/graph-editor': '/user-guide/graph-editor.html',
     'feature-documentation/gui/2dviewer': '/user-guide/2dviewer.html',
@@ -82,6 +82,9 @@ redirects = {
     'first-steps/install/getting-meshroom/platforms/index': '/getting-started/install/index.html',
     'feature-documentation/core/index': '/user-guide/index.html',
     'tutorials/tutorials': '/more/more.html',
+    # Pages of features removed from Meshroom.
+    'user-guide/augment-reconstruction': '/user-guide/import-images.html',
+    'user-guide/live-reconstruction': '/user-guide/import-images.html',
 }
 # Node pages of the previous manual. Nodes removed since then lead to the node reference index.
 OLD_NODE_PAGES = [
