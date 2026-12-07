@@ -31,13 +31,14 @@ When a project is open, the main window shows the project in several panels.
    See {doc}`3dviewer`.
 7. **Graph Editor**: the nodes of the project and their connections.
    The other tabs of this area are the **Task Manager**, the **Script Editor** and the **Curve Editor**.
-   See {doc}`graph-editor`.
+   See {doc}`graph-editor` and {doc}`other-panels`.
 8. **Node Editor**: the settings, logs and files of the selected node.
    See {doc}`node-editor`.
 9. **Status bar**: the cache folder of the project, and the latest messages.
 
 You can move, resize, close and float every panel.
 See {doc}`panels`.
+For all the keyboard shortcuts, see {doc}`shortcuts`.
 
 ```{toctree}
 :maxdepth: 2
@@ -50,6 +51,8 @@ node-editor
 start
 2dviewer
 3dviewer
+other-panels
+shortcuts
 nodes
 supported-formats
 import-old

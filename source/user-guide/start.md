@@ -1,38 +1,77 @@
-# Start Reconstruction
+# Computing
 
-Click the green **Start** button to start processing.
-To stop/pause click the **Stop** button. The progress will be kept.
+## Compute the project
 
-There are two progress bars: the line below the **menu bar** indicating the overall progress
-and the other in the **Graph Editor** within the **nodes**.
-To get a detailed progress log, open the **CommandLine** window
-or click on the **node** you are interested in and go to the Log tab in the properties pane of the **Graph Editor**.
+Click the **Compute** button at the top of the window, or use **Process > Compute All Nodes**.
+Meshroom saves the project, then computes all the nodes in order.
 
-You can open the (Your-Project-Folder) {math}`\Rightarrow` **MeshroomCache** to see the output of each node. (Shortcut: Icon and path at the bottom left side of the main window)
+To compute only one node and the nodes it needs, select the node and click the **Compute** button above it, or right-click it and select **Compute**.
 
-A node folder contains the output of the node.
-By default Meshroom uses a unique id to name the output folders to prevent overwriting data and already computed results of the project can be reused.
+While nodes are computing, the graph is locked: you cannot change the nodes that are computing or waiting.
 
-**Example**: You are not satisfied with your first result and make changes to the **StructureFromMotion** node. The new output will be placed under a different name inside the **StructureFromMotion** Folder.
+To stop, click the **Compute** button again (its icon changes while computing), or use **Process > Stop Computation**.
+The nodes already computed keep their results.
 
-You can change the **name of the output folders** of your nodes by clicking on the node and changing the **Output Folder** name in the **Attributes tab** of the **Graph Editor** Properties pane.
+## Node states
 
-## External Reconstruction
+The colored bar of each node shows its state.
 
-```{image} /images/gui/start/submit.jpg
-```
+| Color | State |
+|---|---|
+| No color | Not computed |
+| Cyan | Waiting to be computed |
+| Orange | Running |
+| Green | Done |
+| Red | Error |
+| Pink | Stopped |
 
-Use this option when you compute externally after submission to a render farm from meshroom.
-(need to have access to a renderfarm and need the corresponding submitter).
+The bar at the top of the window shows the global progress of the project.
 
-This way, you can make use of external computing power.
-If you can not compute GPU nodes locally (no cuda) you can still submit them.
+When a node fails:
 
-```{image} /images/gui/start/renderman-tractor.jpg
-```
+1. Select it and open the **Log** tab of the {doc}`Node Editor <node-editor>`.
+   The error is usually at the end of the log.
+2. Fix the problem, for example change a setting.
+3. Compute again.
+   Meshroom only computes the nodes that are not done yet.
 
-Available submitters:
+## Results and cache folder
 
-- Pixar Renderman Tractor
-- [WIP] Fireworks (<https://materialsproject.github.io/fireworks/>)
-- [WIP] OpenCue (<https://www.opencue.io/>)
+Each node writes its results in the cache folder of the project.
+By default, it is a `MeshroomCache` folder next to the project file.
+The status bar shows its path.
+
+Inside, each node has its own folder: `MeshroomCache/<NodeType>/<unique id>/`.
+To open the folder of a node, right-click the node and select **Open Folder**, or use the **Files** tab of the Node Editor.
+
+The unique id depends on the settings of the node and of the nodes before it.
+When you change a setting, the id changes, and the node must be computed again.
+The old results are kept: if you set the setting back, Meshroom finds them again.
+See {doc}`nodes` for more details.
+
+To save disk space, right-click a node and select **Delete Data**.
+
+:::{tip}
+Pipelines end with a `CopyFiles` node.
+Set its **Output Folder** to copy the final results out of the cache folder.
+:::
+
+## Compute on a render farm
+
+You can send the nodes to a render farm instead of computing them on your computer.
+This is useful for large projects, or when your computer has no GPU.
+
+- Click the **Submit** button at the top of the window, or use **Process > Submit All Nodes**.
+- Use **Process > Submitter Selection** to choose the farm.
+
+The **Submit** button only appears when a submitter is installed.
+Meshroom includes a submitter for a local farm on Linux.
+See {doc}`/rendering-farms/submitters`.
+
+## Fix locked nodes
+
+If Meshroom crashes or is closed during a computation, some nodes may stay in the waiting or running state.
+To fix them, open the menu at the top right of the Graph Editor:
+
+- **Clear Pending Status** resets the nodes that wait for a computation that will never start.
+- **Force Unlock Nodes** unlocks the nodes so you can change them.
