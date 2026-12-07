@@ -23,7 +23,7 @@ make html
 
 Open `build/html/index.html` in a browser. Run `make html` again after each change and refresh the page.
 
-The PDF is built by Read the Docs. To build it locally you also need a LaTeX installation, then run `make latexpdf`.
+The PDF is built by Read the Docs. To build it locally you also need a LaTeX installation with XeLaTeX and the GNU FreeFont fonts, then run `make latexpdf`.
 
 ## Test
 

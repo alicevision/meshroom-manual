@@ -149,8 +149,9 @@ html_theme_options = {
 }
 
 # -- LaTeX / PDF --------------------------------------------------------------
+# pdflatex stops on characters such as the ↳ of the node tables; xelatex and its FreeFont fonts print them.
+latex_engine = 'xelatex'
 latex_elements = {
-    'fontpkg': r'\usepackage{lmodern}',
     'preamble': r'''
 \newcommand\sphinxbackoftitlepage{%
 \vspace*{\fill}
