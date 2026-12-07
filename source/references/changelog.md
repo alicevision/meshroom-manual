@@ -126,7 +126,7 @@ Some of these changes were already released in the 2025.1.x patch releases.
 - meshroom_batch: Remove --cache option This fixes a bug that occurred when the --cache option, used simultaneously with the --save option, was creating a nested cache directory. The --cache option is fully removed, thus indirectly fixing this issue. ([#2890](https://github.com/alicevision/Meshroom/pull/2890))
 - meshroom_compute: Print an explicit message when attempting to compute CompatibilityNodes ([#2932](https://github.com/alicevision/Meshroom/pull/2932))
 - Batch: better flexibility to set InitNodes from command line ([#2897](https://github.com/alicevision/Meshroom/pull/2897))
-- Desc.node: Support the use of custom Python executables for meshroom_compute ([#2849](https://github.com/alicevision/Meshroom/pull/2849))
+- desc.node: Support the use of custom Python executables for meshroom_compute ([#2849](https://github.com/alicevision/Meshroom/pull/2849))
 - meshroom_batch: Add support for setting multiple Publish nodes' output folders ([#2867](https://github.com/alicevision/Meshroom/pull/2867))
 :::
 
@@ -316,7 +316,7 @@ Some of these changes were already released in the 2025.1.x patch releases.
 - Include standalone Python in release mode ([#3209](https://github.com/alicevision/Meshroom/pull/3209))
 - Add -0/--new option in Meshroom app to create a blank scene ([#3150](https://github.com/alicevision/Meshroom/pull/3150))
 - Add possibility to set a specific cacheDir in the mg scene ([#3077](https://github.com/alicevision/Meshroom/pull/3077))
-- FileUtils: Never call group() on an empty match ([#3084](https://github.com/alicevision/Meshroom/pull/3084))
+- fileUtils: Never call group() on an empty match ([#3084](https://github.com/alicevision/Meshroom/pull/3084))
 - Add missing initialization ([#3028](https://github.com/alicevision/Meshroom/pull/3028))
 - Linting: Remove all trailing whitespaces (C0303) and harmonize some docstrings ([#2995](https://github.com/alicevision/Meshroom/pull/2995))
 - Catch exception in _getEvalValue when metadata contains "{" ([#2996](https://github.com/alicevision/Meshroom/pull/2996))
@@ -342,7 +342,7 @@ Some of these changes were already released in the 2025.1.x patch releases.
 
 ## AliceVision 3.4
 
-:::{dropdown} Build and packaging (75)
+:::{dropdown} Build and packaging (74)
 
 - Bundle: ship OpenImageIO's Python module next to pyalicevision ([#2283](https://github.com/alicevision/AliceVision/pull/2283))
 - Zlib: Download the release from GitHub, zlib.net dropped 1.3.2 ([#2262](https://github.com/alicevision/AliceVision/pull/2262))
@@ -407,7 +407,6 @@ Some of these changes were already released in the 2025.1.x patch releases.
 - Temporal Constraint added to bundle adjustment ([#2041](https://github.com/alicevision/AliceVision/pull/2041))
 - Upgrade OCIO version ([#2034](https://github.com/alicevision/AliceVision/pull/2034))
 - Add "dnn" feature for OpenCV ([#2033](https://github.com/alicevision/AliceVision/pull/2033))
-- * Add relative landmarks concept * Update bundle adjustment unit test for relative Landmarks --------- Co-authored-by: Fabien Servant <fabien.servant@technicolor.com> ([#1896](https://github.com/alicevision/AliceVision/pull/1896))
 - Wrap Rgb in landmark for swig ([#2025](https://github.com/alicevision/AliceVision/pull/2025))
 - Add observed depth constraint in bundle adjustment ([#2011](https://github.com/alicevision/AliceVision/pull/2011))
 - Bump every cmake_minimum_required() to 3.25 ([#1993](https://github.com/alicevision/AliceVision/pull/1993))
@@ -426,10 +425,10 @@ Some of these changes were already released in the 2025.1.x patch releases.
 - Set template infos ([#2284](https://github.com/alicevision/AliceVision/pull/2284))
 - Camera tracking templates: add a filtering SfMExpanding step ([#2282](https://github.com/alicevision/AliceVision/pull/2282))
 - Add IntrinsicsEditing node to edit the values of one intrinsic ([#2272](https://github.com/alicevision/AliceVision/pull/2272))
-- ExportDistortion: Fix the Nuke nodes and the 3DE Radial4 conventions ([#2275](https://github.com/alicevision/AliceVision/pull/2275))
-- CameraTrackingLidarWithMeshResection: Fix Sam3 masks connection ([#2274](https://github.com/alicevision/AliceVision/pull/2274))
+- exportDistortion: Fix the Nuke nodes and the 3DE Radial4 conventions ([#2275](https://github.com/alicevision/AliceVision/pull/2275))
+- cameraTrackingLidarWithMeshResection: Fix Sam3 masks connection ([#2274](https://github.com/alicevision/AliceVision/pull/2274))
 - CameraInit: replace the initial focal length value by a checkbox ([#2265](https://github.com/alicevision/AliceVision/pull/2265))
-- CameraTrackingRoma: update template to RomaMatcher 3.0 ([#2266](https://github.com/alicevision/AliceVision/pull/2266))
+- cameraTrackingRoma: update template to RomaMatcher 3.0 ([#2266](https://github.com/alicevision/AliceVision/pull/2266))
 - Add camera tracking template with lidar mesh and mesh resection ([#2254](https://github.com/alicevision/AliceVision/pull/2254))
 - Update all templates with version 3.0 of ScenePreview ([#2252](https://github.com/alicevision/AliceVision/pull/2252))
 - Make the pipeline results repeatable across runs and thread counts ([#2226](https://github.com/alicevision/AliceVision/pull/2226))
@@ -481,10 +480,10 @@ Some of these changes were already released in the 2025.1.x patch releases.
 :::{dropdown} Fixes (34)
 
 - SfmTriangulation: fix a data race on the shared mesh point fetcher ([#2263](https://github.com/alicevision/AliceVision/pull/2263))
-- GetViewIntrinsic: use the LCP distortion type and fix the exif height key ([#2258](https://github.com/alicevision/AliceVision/pull/2258))
+- getViewIntrinsic: use the LCP distortion type and fix the exif height key ([#2258](https://github.com/alicevision/AliceVision/pull/2258))
 - Fix multi-GPU crashes and pinned depth buffer race ([#2240](https://github.com/alicevision/AliceVision/pull/2240))
 - Fix null pointer dereference in getViewIntrinsic ([#2238](https://github.com/alicevision/AliceVision/pull/2238))
-- L1: fix const Eigen objects written through casts ([#2228](https://github.com/alicevision/AliceVision/pull/2228))
+- l1: fix const Eigen objects written through casts ([#2228](https://github.com/alicevision/AliceVision/pull/2228))
 - Merge pull request #2227 from predat/fix/openmeshMirror ([#2227](https://github.com/alicevision/AliceVision/pull/2227))
 - SfMExpanding: Increase default Huber loss threshold to 16.0 ([#2221](https://github.com/alicevision/AliceVision/pull/2221))
 - Camera model fixes and unit test overhaul ([#2202](https://github.com/alicevision/AliceVision/pull/2202))
@@ -497,7 +496,7 @@ Some of these changes were already released in the 2025.1.x patch releases.
 - Fix Undistortion3DERadial4 derivative wrt parameters ([#2186](https://github.com/alicevision/AliceVision/pull/2186))
 - Missing intrinsics properties in usd I/O ([#2164](https://github.com/alicevision/AliceVision/pull/2164))
 - Wrong parameter order in tracks ([#2138](https://github.com/alicevision/AliceVision/pull/2138))
-- SfmMerge/alignment: fix computeSimilarityFromCommonLandmarks and extract from fromLandmarksMerge ([#2102](https://github.com/alicevision/AliceVision/pull/2102))
+- sfmMerge/alignment: fix computeSimilarityFromCommonLandmarks and extract from fromLandmarksMerge ([#2102](https://github.com/alicevision/AliceVision/pull/2102))
 - FIX: Remove nullptr dereference from aliceVision_multiview ([#2115](https://github.com/alicevision/AliceVision/pull/2115))
 - FIX: Add default virtual destructors to various abstract classes ([#2114](https://github.com/alicevision/AliceVision/pull/2114))
 - Fix conversion of images when no processing to do ([#2098](https://github.com/alicevision/AliceVision/pull/2098))
@@ -516,9 +515,9 @@ Some of these changes were already released in the 2025.1.x patch releases.
 - Fix sfmData states management ([#1973](https://github.com/alicevision/AliceVision/pull/1973))
 :::
 
-:::{dropdown} Structure-from-Motion and camera tracking (49)
+:::{dropdown} Structure-from-Motion and camera tracking (50)
 
-- SfmExpanding: Do not let single-view landmarks keep a pose alive ([#2273](https://github.com/alicevision/AliceVision/pull/2273))
+- sfmExpanding: Do not let single-view landmarks keep a pose alive ([#2273](https://github.com/alicevision/AliceVision/pull/2273))
 - Cascade hashing: use the regions of view J when matching a pair ([#2268](https://github.com/alicevision/AliceVision/pull/2268))
 - Add a tiny dataset covering every code path of cameraInit ([#2270](https://github.com/alicevision/AliceVision/pull/2270))
 - Nanoflann result sets: expose IndexType ([#2229](https://github.com/alicevision/AliceVision/pull/2229))
@@ -550,9 +549,10 @@ Some of these changes were already released in the 2025.1.x patch releases.
 - Using mesh and associated survey points in the tracking process ([#2050](https://github.com/alicevision/AliceVision/pull/2050))
 - KeyframeSelection: Exit if there is not output extension for videos ([#2043](https://github.com/alicevision/AliceVision/pull/2043))
 - Rewrite SfmFilter to use expressions ([#2031](https://github.com/alicevision/AliceVision/pull/2031))
+- Landmarks can now be defined with respect to a camera geometric frame instead of the world geometric frame ([#1896](https://github.com/alicevision/AliceVision/pull/1896))
 - Cleanup mesh usage for sfm ([#2026](https://github.com/alicevision/AliceVision/pull/2026))
 - Increase RomaSampler minCertainty from 0.0 to 0.2 ([#2027](https://github.com/alicevision/AliceVision/pull/2027))
-- ExportImages: load full sfm on the chunk where we export the sfm ([#2021](https://github.com/alicevision/AliceVision/pull/2021))
+- exportImages: load full sfm on the chunk where we export the sfm ([#2021](https://github.com/alicevision/AliceVision/pull/2021))
 - Triangulation from depth priors ([#2006](https://github.com/alicevision/AliceVision/pull/2006))
 - Bootstrap with injected depths from Depthmaps ([#1994](https://github.com/alicevision/AliceVision/pull/1994))
 - SfmTransform new mode: Scale from depthmaps ([#1995](https://github.com/alicevision/AliceVision/pull/1995))
