@@ -57,6 +57,7 @@ more/more
 :hidden: true
 :maxdepth: 2
 
+references/changelog
 references/zreferences
 glossary/glossary
 ```

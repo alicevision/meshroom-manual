@@ -1,7 +1,7 @@
 # What's new in Meshroom 2026
 
 This page lists the main changes since Meshroom 2025.
-For the full list, see the release notes of [Meshroom](https://github.com/alicevision/Meshroom/releases) and [AliceVision](https://github.com/alicevision/AliceVision/releases).
+For the full list with a link to each change, see the {doc}`/references/changelog`, and the release notes of [Meshroom](https://github.com/alicevision/Meshroom/releases) and [AliceVision](https://github.com/alicevision/AliceVision/releases).
 
 ## Interface
 
