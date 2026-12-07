@@ -90,6 +90,9 @@ redirects = {
     'getting-started/reconstruction-eval/reconstruction-eval': '/getting-started/first-reconstruction.html',
     'more/sketchfab/sketchfab': '/getting-started/first-reconstruction.html',
     'pipelines/turntable': '/pipelines/object.html',
+    # Developer pages moved to the Developer guide.
+    'user-guide/writing-nodes': '/developer-guide/writing-nodes.html',
+    'user-guide/environment-variables': '/developer-guide/environment-variables.html',
     # FAQ pages merged into Troubleshooting or into the user guide.
     'faq/needs-cuda/needs-cuda': '/faq/troubleshooting/troubleshooting.html',
     'faq/crashed-at-meshing/crashed-at-meshing': '/faq/troubleshooting/troubleshooting.html',

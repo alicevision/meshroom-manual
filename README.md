@@ -59,7 +59,7 @@ The pages in `source/node-reference/` are generated at every build by the Sphinx
 | Path | Content |
 |---|---|
 | `source/` | Manual pages (MyST Markdown), images and Sphinx configuration (`conf.py`) |
-| `source/<section>/` | One folder per part of the manual (the menu is set in `source/index.md`): `getting-started/`, `user-guide/`, `pipelines/`, `command-line/`, `rendering-farms/`, `capturing/`, `faq/`, `more/`, `references/`, `glossary/`, `about/` |
+| `source/<section>/` | One folder per part of the manual (the menu is set in `source/index.md`): `getting-started/`, `user-guide/`, `developer-guide/`, `pipelines/`, `command-line/`, `rendering-farms/`, `capturing/`, `faq/`, `more/`, `references/`, `glossary/`, `about/` |
 | `source/node-reference/` | Node reference, generated at build time (only the hand-written `notes/` are committed) |
 | `source/_static/` | Logo, animated banner and custom CSS for the HTML theme |
 | `source/_ext/` | Sphinx extension generating the node reference |

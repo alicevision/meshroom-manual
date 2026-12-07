@@ -74,4 +74,4 @@ Each node has a version.
 When a new version of Meshroom changes a node, projects saved with the old version show it as a compatibility node.
 See {doc}`import-old`.
 
-To write your own nodes, see {doc}`writing-nodes`.
+To write your own nodes, see {doc}`/developer-guide/writing-nodes`.

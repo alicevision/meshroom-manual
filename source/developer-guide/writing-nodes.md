@@ -24,7 +24,7 @@ myPlugin/                    plugin root folder
 
 - Name each node file like its class, in UpperCamelCase: `NodeA.py` contains `class NodeA`.
 - Load the plugin with the `MESHROOM_PLUGINS_PATH` environment variable, or copy it in the `plugins` folder of Meshroom.
-  See {doc}`plugins`.
+  See {doc}`/user-guide/plugins`.
 - While you develop, use `Ctrl+Shift+R` in Meshroom to reload the code of the nodes without restarting.
 
 ## Python node
@@ -173,7 +173,7 @@ Common options of all the attributes:
 - `name`, `label`, `description`: the name used in scripts, the name shown in the Node Editor, and its tooltip.
 - `advanced=True`: hide the attribute by default.
 - `enabled`: a function that enables or disables the attribute, from the value of other attributes.
-- `invalidate=False`: the attribute does not change the result, so it does not change the {doc}`unique id <nodes>` of the node.
+- `invalidate=False`: the attribute does not change the result, so it does not change the {doc}`unique id </user-guide/nodes>` of the node.
 - `keyable=True`: the attribute can have a different value for each image.
 
 ## Node properties

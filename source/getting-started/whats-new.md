@@ -18,7 +18,7 @@ For the full list, see the release notes of [Meshroom](https://github.com/alicev
 
 - The {doc}`Plugin Manager </user-guide/plugins>` and the `meshroom_plugins` command install plugins from meshroomHub.
 - Plugins can bring their own Python environment, data files and settings.
-- New node types for developers: input, output and inline nodes. See {doc}`/user-guide/writing-nodes`.
+- New node types for developers: input, output and inline nodes. See {doc}`/developer-guide/index`.
 
 ## Pipelines
 

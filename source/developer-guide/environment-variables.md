@@ -17,7 +17,7 @@ Run `Meshroom --env-help` to list the Meshroom variables with their default valu
 
 | Variable | What it does |
 |---|---|
-| `MESHROOM_PLUGINS_PATH` | Folders of plugins to load. See {doc}`plugins`. |
+| `MESHROOM_PLUGINS_PATH` | Folders of plugins to load. See {doc}`/user-guide/plugins`. |
 | `MESHROOM_USER_PLUGINS_PATH` | Same, for user plugins. Their nodes show a badge in the Graph Editor. |
 | `MESHROOM_REZ_PLUGINS` | Rez plugins, as `package-version=/path/to/package/root`. |
 | `MESHROOM_USER_REZ_PLUGINS` | Same, for user Rez plugins. |
@@ -56,7 +56,7 @@ By default, they are found in the `aliceVision/share/aliceVision` folder of Mesh
 | Variable | What it does |
 |---|---|
 | `ALICEVISION_ROOT` | Folder of the AliceVision installation. |
-| `ALICEVISION_SENSOR_DB` | Sensor database file (`cameraSensors.db`). See {doc}`import-images`. |
+| `ALICEVISION_SENSOR_DB` | Sensor database file (`cameraSensors.db`). See {doc}`/user-guide/import-images`. |
 | `ALICEVISION_VOCTREE` | Vocabulary tree file, used by `ImageMatching`. |
 | `ALICEVISION_COLOR_PROFILE_DB` | Folder of camera color profiles (DCP), for RAW images. |
 | `ALICEVISION_LENS_PROFILE_INFO` | Folder of lens profiles (LCP), for lens correction. |

@@ -35,6 +35,7 @@ getting-started/first-reconstruction
 :maxdepth: 2
 
 user-guide/index
+developer-guide/index
 node-reference/index
 rendering-farms/submitters
 pipelines/index

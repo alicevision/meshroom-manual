@@ -56,8 +56,6 @@ other-panels
 plugins
 shortcuts
 nodes
-writing-nodes
-environment-variables
 supported-formats
 import-old
 ```
