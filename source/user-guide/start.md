@@ -52,8 +52,8 @@ See {doc}`nodes` for more details.
 To save disk space, right-click a node and select **Delete Data**.
 
 :::{tip}
-Pipelines end with a `CopyFiles` node.
-Set its **Output Folder** to copy the final results out of the cache folder.
+To copy the final results out of the cache folder, add a `CopyFiles` node after the last node and set its **Output Folder**.
+When you start a pipeline from the command line with `-o /path/to/output`, the pipeline already has this node.
 :::
 
 ## Compute on a render farm

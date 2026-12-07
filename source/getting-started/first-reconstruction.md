@@ -85,7 +85,7 @@ The textured model opens in the **3D Viewer**.
 
 The final files are in the `Texturing` folder of the cache.
 Right-click the node and select **Open Folder** to find them.
-The `CopyFiles` node at the end of the pipeline can copy them to a folder of your choice.
+To copy them to a folder of your choice, add a `CopyFiles` node after `Texturing`, see {doc}`/user-guide/start`.
 
 ## Next steps
 

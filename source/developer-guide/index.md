@@ -5,7 +5,11 @@ This guide is for developers and technical directors who want to do that.
 
 | Page | Content |
 |---|---|
-| {doc}`writing-nodes` | Write nodes and plugins. |
+| {doc}`writing-nodes` | Create a plugin with one node, step by step. |
+| {doc}`create-plugin` | Plugin folder, metadata, dependencies, environment and templates. |
+| {doc}`node-types` | The base classes and mixins of nodes, and when to use each one. |
+| {doc}`attributes` | All the attribute types and their options. |
+| {doc}`computation` | Chunks, resources, callbacks and versions. |
 | {doc}`environment-variables` | All the environment variables of Meshroom and AliceVision. |
 | {doc}`/rendering-farms/submitters` | Write a render farm submitter. |
 
@@ -15,5 +19,9 @@ To install and use plugins, see {doc}`/user-guide/plugins`.
 :maxdepth: 2
 
 writing-nodes
+create-plugin
+node-types
+attributes
+computation
 environment-variables
 ```
