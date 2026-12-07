@@ -68,7 +68,7 @@ redirects = {
     'feature-documentation/core/pipelines/index': '/pipelines/index.html',
     'feature-documentation/core/pipelines/photogrammetry': '/pipelines/photogrammetry.html',
     'feature-documentation/core/pipelines/hdr': '/pipelines/hdr.html',
-    'tutorials/turntable/turntable': '/pipelines/turntable.html',
+    'tutorials/turntable/turntable': '/pipelines/object.html',
     'feature-documentation/cmd/index': '/command-line/index.html',
     'feature-documentation/cmd/photogrammetry': '/command-line/batch.html',
     'feature-documentation/cmd/compute': '/command-line/compute.html',
@@ -89,6 +89,7 @@ redirects = {
     'getting-started/install/google-colab': '/getting-started/install/index.html',
     'getting-started/reconstruction-eval/reconstruction-eval': '/getting-started/first-reconstruction.html',
     'more/sketchfab/sketchfab': '/getting-started/first-reconstruction.html',
+    'pipelines/turntable': '/pipelines/object.html',
 }
 # Node pages of the previous manual. Nodes removed since then lead to the node reference index.
 OLD_NODE_PAGES = [
