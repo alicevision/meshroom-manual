@@ -33,6 +33,7 @@ When a project is open, the main window shows the project in several panels.
    The other tabs of this area are the **Task Manager**, the **Script Editor** and the **Curve Editor**.
    See {doc}`graph-editor`.
 8. **Node Editor**: the settings, logs and files of the selected node.
+   See {doc}`node-editor`.
 9. **Status bar**: the cache folder of the project, and the latest messages.
 
 You can move, resize, close and float every panel.
@@ -45,6 +46,7 @@ home-page
 panels
 import-images
 graph-editor
+node-editor
 start
 2dviewer
 3dviewer
