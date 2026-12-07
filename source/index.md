@@ -23,6 +23,7 @@ AliceVision is a Photogrammetric Computer Vision Framework which provides 3D Rec
 :hidden: true
 :maxdepth: 2
 
+getting-started/whats-new
 getting-started/requirements
 getting-started/install/index
 getting-started/first-reconstruction
