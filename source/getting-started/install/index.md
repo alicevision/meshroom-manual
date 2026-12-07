@@ -17,7 +17,11 @@ Platform specific instructions:
 ```{toctree}
 :maxdepth: 2
 
-platforms/index.rst
+windows
+linux
+osx
+docker
+google-colab
 ```
 
 ## From the sources

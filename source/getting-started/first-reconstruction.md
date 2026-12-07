@@ -3,7 +3,7 @@
 ```{toctree}
 :maxdepth: 3
 
-reconstruction-eval/reconstruction-eval.rst
+reconstruction-eval/reconstruction-eval
 ```
 
 For your first reconstruction in Meshroom, download the [Monstree Image

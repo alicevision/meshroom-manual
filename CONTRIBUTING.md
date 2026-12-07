@@ -27,4 +27,5 @@
 # Before opening a pull request
 
 - run the test described in the [README](README.md#test): the build must finish without any warning
+- if you move or rename a page, add its old path to `redirects` in `source/conf.py` so outside links keep working
 - node pages are generated at build time: to change one, edit `source/_ext/node_reference.py` or its notes file, see [Node reference](README.md#node-reference)

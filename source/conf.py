@@ -23,6 +23,7 @@ extensions = [
     'sphinx_copybutton',
     'sphinx_design',
     'node_reference',
+    'sphinx_reredirects',
 ]
 
 # Repositories and commits the node reference is generated from (see _ext/node_reference.py).
@@ -39,7 +40,67 @@ source_suffix = {'.rst': 'restructuredtext', '.md': 'markdown'}
 myst_enable_extensions = ['colon_fence', 'deflist', 'substitution']
 bibtex_bibfiles = ['refs.bib']
 # Node notes are included into generated node pages, not standalone pages.
-exclude_patterns = ['_build', '.claude', 'feature-documentation/nodes/notes']
+exclude_patterns = ['_build', '.claude', 'node-reference/notes']
+
+# -- Redirects ----------------------------------------------------------------
+# Old page URLs lead to their new page, so outside links to the manual keep working.
+redirects = {
+    'first-steps/install/requirements': '/getting-started/requirements.html',
+    'first-steps/install/getting-meshroom/index': '/getting-started/install/index.html',
+    'first-steps/install/getting-meshroom/platforms/windows': '/getting-started/install/windows.html',
+    'first-steps/install/getting-meshroom/platforms/linux': '/getting-started/install/linux.html',
+    'first-steps/install/getting-meshroom/platforms/osx': '/getting-started/install/osx.html',
+    'first-steps/install/getting-meshroom/platforms/docker': '/getting-started/install/docker.html',
+    'first-steps/install/getting-meshroom/platforms/google-colab': '/getting-started/install/google-colab.html',
+    'first-steps/test/index': '/getting-started/first-reconstruction.html',
+    'first-steps/test/reconstruction-eval/reconstruction-eval': '/getting-started/reconstruction-eval/reconstruction-eval.html',
+    'feature-documentation/gui/index': '/user-guide/index.html',
+    'feature-documentation/gui/image-gallery/index': '/user-guide/import-images.html',
+    'feature-documentation/gui/image-gallery/augment-reconstruction': '/user-guide/augment-reconstruction.html',
+    'feature-documentation/gui/image-gallery/live-reconstruction': '/user-guide/live-reconstruction.html',
+    'feature-documentation/gui/start': '/user-guide/start.html',
+    'feature-documentation/gui/graph-editor': '/user-guide/graph-editor.html',
+    'feature-documentation/gui/2dviewer': '/user-guide/2dviewer.html',
+    'feature-documentation/gui/3dviewer': '/user-guide/3dviewer.html',
+    'feature-documentation/gui/import-old': '/user-guide/import-old.html',
+    'feature-documentation/core/nodes': '/user-guide/nodes.html',
+    'feature-documentation/core/supported-formats': '/user-guide/supported-formats.html',
+    'feature-documentation/core/pipelines/index': '/pipelines/index.html',
+    'feature-documentation/core/pipelines/photogrammetry': '/pipelines/photogrammetry.html',
+    'feature-documentation/core/pipelines/hdr': '/pipelines/hdr.html',
+    'tutorials/turntable/turntable': '/pipelines/turntable.html',
+    'feature-documentation/cmd/index': '/command-line/index.html',
+    'feature-documentation/cmd/photogrammetry': '/command-line/batch.html',
+    'feature-documentation/cmd/compute': '/command-line/compute.html',
+    'feature-documentation/cmd/submit': '/command-line/submit.html',
+    'feature-documentation/cmd/status': '/command-line/status.html',
+    'feature-documentation/cmd/statistics': '/command-line/statistics.html',
+    'feature-documentation/cmd/newNodeType': '/command-line/newNodeType.html',
+    'feature-documentation/core/submitters': '/rendering-farms/submitters.html',
+    'tutorials/sketchfab/sketchfab': '/more/sketchfab/sketchfab.html',
+    'first-steps/install/index': '/getting-started/install/index.html',
+    'first-steps/install/getting-meshroom/platforms/index': '/getting-started/install/index.html',
+    'feature-documentation/core/index': '/user-guide/index.html',
+    'tutorials/tutorials': '/more/more.html',
+}
+# Node pages of the previous manual. Nodes removed since then lead to the node reference index.
+OLD_NODE_PAGES = [
+    'CameraInit', 'ConvertSfMFormat', 'DepthMap', 'DepthMapFilter', 'ExportAnimatedCamera',
+    'ExportColoredPointCloud', 'ExportMatches', 'FeatureExtraction', 'FeatureMatching',
+    'GlobalSfM', 'ImageMatching', 'ImageMatchingMultiSfM', 'ImageProcessing', 'KeyframeSelection',
+    'LdrToHdrCalibration', 'LdrToHdrMerge', 'LdrToHdrSampling', 'MeshDecimate', 'MeshDenoising',
+    'MeshFiltering', 'MeshResampling', 'Meshing', 'PanoramaCompositing', 'PanoramaEstimation',
+    'PanoramaInit', 'PanoramaPrepareImages', 'PanoramaWarping', 'PrepareDenseScene',
+    'SfMAlignment', 'SfMTransfer', 'SfMTransform', 'SketchfabUpload', 'StructureFromMotion',
+    'Texturing',
+]
+REMOVED_NODE_PAGES = [
+    'CameraCalibration', 'CameraDownscale', 'CameraLocalization', 'CameraRigCalibration',
+    'CameraRigLocalization', 'ExportMaya', 'HDRIstitching', 'LDRToHDR', 'PanoramaExternalInfo',
+    'Publish', 'index',
+]
+redirects.update({f'feature-documentation/nodes/{name}': f'/node-reference/{name}.html' for name in OLD_NODE_PAGES})
+redirects.update({f'feature-documentation/nodes/{name}': '/node-reference/index.html' for name in REMOVED_NODE_PAGES})
 
 # -- HTML ---------------------------------------------------------------------
 html_theme = 'furo'

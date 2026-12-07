@@ -6,7 +6,7 @@ Generate Mesh from SfM point cloud or DepthMap
 
 
 ### Draft meshing
-A meshing node without a connection to the depth maps folder attribute will create a mesh based on the {doc}`structure from motion </feature-documentation/nodes/StructureFromMotion>` point cloud.
+A meshing node without a connection to the depth maps folder attribute will create a mesh based on the {doc}`structure from motion </node-reference/StructureFromMotion>` point cloud.
 This is much faster than using depth maps but the result is low quality.
 
 ### Detailed description
