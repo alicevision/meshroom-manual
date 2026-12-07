@@ -1,10 +1,28 @@
 # Windows
 
-1. Download Meshroom from [Meshroom home page](https://alicevision.org/#meshroom)
-2. extract ZIP to a folder of your choice
-3. If you don't have it installed already, you need to install the Microsoft Visual C++ Redistributable Package 2015, 2017 and 2019 available on [Microsoft's Support portal](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170).
-4. You can start Meshroom by clicking on the executable. No extra installation is required.
+1. Download the Windows archive (`.zip`) from the [releases page](https://github.com/alicevision/Meshroom/releases).
+2. Right-click the file and select **Extract All**.
+   Pick a folder with a short path and no special characters, for example `C:\Meshroom`.
+3. Open the extracted folder and double-click `Meshroom.exe`.
 
-:::{Note}
-Do not run Meshroom as Admin. This will disable drag-and-drop.
+No other installation is needed.
+The Microsoft Visual C++ runtime is included in the archive.
+
+:::{note}
+Do not run Meshroom as administrator.
+This disables drag and drop of files into Meshroom.
 :::
+
+## Windows SmartScreen warning
+
+The first time you start Meshroom, Windows may show this message: "Windows protected your PC".
+
+Meshroom is not signed with a paid certificate, so Windows cannot check who published it.
+If you downloaded Meshroom from the official releases page, click **More info**, then **Run anyway**.
+
+On a computer managed by an IT department, you may need their help to allow Meshroom to run.
+
+## Antivirus
+
+Some antivirus programs slow down Meshroom or block its programs.
+If nodes fail without a clear reason, add the Meshroom folder to the exceptions of your antivirus.
