@@ -1,20 +1,23 @@
-# StructureFromMotion fails
+# Cameras are not reconstructed
 
-`StructureFromMotion` may fail when there is not enough features
-extracted from the image dataset (weakly textured dataset like indoor
-environment). In this case, you can try to augment the amount of
-features:
+Sometimes the sparse reconstruction (`SfMExpanding`, or `StructureFromMotion` in the Legacy pipelines) fails, or finds only some of the cameras.
+The counters at the bottom of the {doc}`Image Gallery </user-guide/import-images>` show how many cameras were reconstructed.
 
-- `DescriberPreset` to `High` or `Ultra` in `FeatureExtraction`
-- Add `AKAZE` as `DescriberType` on `FeatureExtraction`,
-  `FeatureMatching` and `StructureFromMotion` nodes
+Common causes:
 
-Using more features will reduce performances on large datasets. Another
-problem is that adding too much features (less reliable) may also reduce
-the amount of matches by creating more ambiguities and conflicts during
-features matching.
+- Not enough overlap between the images.
+  See {doc}`/capturing/capturing`.
+- Surfaces with few details: white walls, glass, water, shiny objects.
+- Moving objects or people in the images.
+- An unknown camera, see {doc}`/faq/image-import-problem/image-import-problem`.
 
-- `Guided Matching` parameter on `FeatureMatching` is useful to
-  reduce conflicts during feature matching but is costly in
-  performance. So it is very useful when you have few images (like a
-  cameras rig from a scan studio).
+Things to try:
+
+- In `FeatureExtraction`, set **Describer Density** to `high` or `ultra` to find more feature points.
+- Add `akaze` to **Describer Types** in `FeatureExtraction`, and in the nodes after it that have this setting.
+- Turn on **Guided Matching** in `FeatureMatching`.
+  It finds more matches but is slower: use it for small sets of images.
+- Choose the first two images yourself: right-click an image in the Image Gallery and select **SfM: Define Initial Pair**.
+
+More features are not always better: too many unreliable points can create wrong matches.
+See {doc}`/faq/reconstruction-parameters/reconstruction-parameters` for more settings.

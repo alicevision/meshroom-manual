@@ -90,6 +90,12 @@ redirects = {
     'getting-started/reconstruction-eval/reconstruction-eval': '/getting-started/first-reconstruction.html',
     'more/sketchfab/sketchfab': '/getting-started/first-reconstruction.html',
     'pipelines/turntable': '/pipelines/object.html',
+    # FAQ pages merged into Troubleshooting or into the user guide.
+    'faq/needs-cuda/needs-cuda': '/faq/troubleshooting/troubleshooting.html',
+    'faq/crashed-at-meshing/crashed-at-meshing': '/faq/troubleshooting/troubleshooting.html',
+    'faq/depthmap-slow/depthmap-slow': '/faq/troubleshooting/troubleshooting.html',
+    'faq/graph-external/graph-external': '/faq/troubleshooting/troubleshooting.html',
+    'faq/supported-image-formats/supported-image-formats': '/user-guide/supported-formats.html',
 }
 # Node pages of the previous manual. Nodes removed since then lead to the node reference index.
 OLD_NODE_PAGES = [

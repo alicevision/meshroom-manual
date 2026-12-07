@@ -1,27 +1,19 @@
----
-myst:
-  substitutions:
-    image: |-
-      ```{image} retopo.jpg
-      ```
----
+# Texturing after retopology
 
-# Texturing after external re topology
+You can compute the texture of a mesh you edited in another program, for example after a retopology or a new UV unwrap.
 
-It is possible to reproject textures after re-topology and custom
-unwrap. The only constraint is to **NOT** modify scale/orientation of
-the model, in order to stay in the same 3D space as the original
-reconstruction.
+The edited mesh must stay at the same place: do not move, rotate or scale it.
 
-To retexture a user mesh, your need to remove the input connection on
-Texturing node's `inputMesh` (right click connection {math}`\Rightarrow` Remove) and
-write the path to your mesh in the attribute editor. If you have custom
-UVs, they will be taken into account.
+1. Export the mesh from your 3D program as OBJ.
+2. In Meshroom, right-click the `Texturing` node and select **Duplicate Node(s)**.
+3. On the new `Texturing` node, right-click the edge connected to **Mesh** and select **Remove Edge**.
+4. Set **Mesh** to the path of your OBJ file.
+5. Compute the new `Texturing` node.
 
-You can also duplicate the original Texturing node (right click {math}`\Rightarrow`
-Duplicate) and make changes on this copy. It should look like this:
-{{ image }}
+```{image} retopo.jpg
+:alt: Graph with a second Texturing node using an external mesh
+```
 
-*(optional) You can also set \`\`Padding\`\` to 0 and check \`\`Fill Holes\`\`
-instead if you want to completely fill texture's blank space with
-plausible values.*
+If your mesh has UVs, Meshroom uses them.
+
+To fill the empty parts of the texture with colors, set **Padding** to 0 and turn on **Fill Holes**.
