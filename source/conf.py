@@ -51,13 +51,13 @@ redirects = {
     'first-steps/install/getting-meshroom/platforms/linux': '/getting-started/install/linux.html',
     'first-steps/install/getting-meshroom/platforms/osx': '/getting-started/install/osx.html',
     'first-steps/install/getting-meshroom/platforms/docker': '/getting-started/install/docker.html',
-    'first-steps/install/getting-meshroom/platforms/google-colab': '/getting-started/install/google-colab.html',
+    'first-steps/install/getting-meshroom/platforms/google-colab': '/getting-started/install/index.html',
     'first-steps/test/index': '/getting-started/first-reconstruction.html',
-    'first-steps/test/reconstruction-eval/reconstruction-eval': '/getting-started/reconstruction-eval/reconstruction-eval.html',
+    'first-steps/test/reconstruction-eval/reconstruction-eval': '/getting-started/first-reconstruction.html',
     'feature-documentation/gui/index': '/user-guide/index.html',
     'feature-documentation/gui/image-gallery/index': '/user-guide/import-images.html',
-    'feature-documentation/gui/image-gallery/augment-reconstruction': '/user-guide/augment-reconstruction.html',
-    'feature-documentation/gui/image-gallery/live-reconstruction': '/user-guide/live-reconstruction.html',
+    'feature-documentation/gui/image-gallery/augment-reconstruction': '/user-guide/import-images.html',
+    'feature-documentation/gui/image-gallery/live-reconstruction': '/user-guide/import-images.html',
     'feature-documentation/gui/start': '/user-guide/start.html',
     'feature-documentation/gui/graph-editor': '/user-guide/graph-editor.html',
     'feature-documentation/gui/2dviewer': '/user-guide/2dviewer.html',
@@ -68,7 +68,7 @@ redirects = {
     'feature-documentation/core/pipelines/index': '/pipelines/index.html',
     'feature-documentation/core/pipelines/photogrammetry': '/pipelines/photogrammetry.html',
     'feature-documentation/core/pipelines/hdr': '/pipelines/hdr.html',
-    'tutorials/turntable/turntable': '/pipelines/turntable.html',
+    'tutorials/turntable/turntable': '/pipelines/object.html',
     'feature-documentation/cmd/index': '/command-line/index.html',
     'feature-documentation/cmd/photogrammetry': '/command-line/batch.html',
     'feature-documentation/cmd/compute': '/command-line/compute.html',
@@ -77,11 +77,28 @@ redirects = {
     'feature-documentation/cmd/statistics': '/command-line/statistics.html',
     'feature-documentation/cmd/newNodeType': '/command-line/newNodeType.html',
     'feature-documentation/core/submitters': '/rendering-farms/submitters.html',
-    'tutorials/sketchfab/sketchfab': '/more/sketchfab/sketchfab.html',
+    'tutorials/sketchfab/sketchfab': '/getting-started/first-reconstruction.html',
     'first-steps/install/index': '/getting-started/install/index.html',
     'first-steps/install/getting-meshroom/platforms/index': '/getting-started/install/index.html',
     'feature-documentation/core/index': '/user-guide/index.html',
     'tutorials/tutorials': '/more/more.html',
+    # Pages of features removed from Meshroom.
+    'user-guide/augment-reconstruction': '/user-guide/import-images.html',
+    'user-guide/live-reconstruction': '/user-guide/import-images.html',
+    # Outdated pages removed from the manual.
+    'getting-started/install/google-colab': '/getting-started/install/index.html',
+    'getting-started/reconstruction-eval/reconstruction-eval': '/getting-started/first-reconstruction.html',
+    'more/sketchfab/sketchfab': '/getting-started/first-reconstruction.html',
+    'pipelines/turntable': '/pipelines/object.html',
+    # Developer pages moved to the Developer guide.
+    'user-guide/writing-nodes': '/developer-guide/writing-nodes.html',
+    'user-guide/environment-variables': '/developer-guide/environment-variables.html',
+    # FAQ pages merged into Troubleshooting or into the user guide.
+    'faq/needs-cuda/needs-cuda': '/faq/troubleshooting/troubleshooting.html',
+    'faq/crashed-at-meshing/crashed-at-meshing': '/faq/troubleshooting/troubleshooting.html',
+    'faq/depthmap-slow/depthmap-slow': '/faq/troubleshooting/troubleshooting.html',
+    'faq/graph-external/graph-external': '/faq/troubleshooting/troubleshooting.html',
+    'faq/supported-image-formats/supported-image-formats': '/user-guide/supported-formats.html',
 }
 # Node pages of the previous manual. Nodes removed since then lead to the node reference index.
 OLD_NODE_PAGES = [
@@ -109,6 +126,7 @@ html_logo = '_static/meshroom.svg'
 html_favicon = '_static/meshroom.svg'
 html_static_path = ['_static']
 html_css_files = ['custom.css']
+html_js_files = ['image-zoom.js']
 html_theme_options = {
     # Meshroom brand blues, from meshroom/ui/img/meshroom.svg.
     'light_css_variables': {
@@ -131,8 +149,9 @@ html_theme_options = {
 }
 
 # -- LaTeX / PDF --------------------------------------------------------------
+# pdflatex stops on characters such as the ↳ of the node tables; xelatex and its FreeFont fonts print them.
+latex_engine = 'xelatex'
 latex_elements = {
-    'fontpkg': r'\usepackage{lmodern}',
     'preamble': r'''
 \newcommand\sphinxbackoftitlepage{%
 \vspace*{\fill}

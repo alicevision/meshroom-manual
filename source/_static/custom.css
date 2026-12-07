@@ -13,3 +13,29 @@ img.hero {
 .sidebar-logo-container .sidebar-logo {
   max-width: 64px;
 }
+
+/* Click-to-zoom images (see image-zoom.js). */
+img.zoomable {
+  cursor: zoom-in;
+}
+.image-zoom {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.85);
+  cursor: grab;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+}
+.image-zoom.open {
+  display: flex;
+}
+.image-zoom img {
+  max-width: 95vw;
+  max-height: 95vh;
+  transform-origin: center;
+  user-select: none;
+  image-rendering: auto;
+}

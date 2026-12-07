@@ -23,7 +23,7 @@ make html
 
 Open `build/html/index.html` in a browser. Run `make html` again after each change and refresh the page.
 
-The PDF is built by Read the Docs. To build it locally you also need a LaTeX installation, then run `make latexpdf`.
+The PDF is built by Read the Docs. To build it locally you also need a LaTeX installation with XeLaTeX and the GNU FreeFont fonts, then run `make latexpdf`.
 
 ## Test
 
@@ -54,15 +54,28 @@ The pages in `source/node-reference/` are generated at every build by the Sphinx
 - **Clean up:** `make clean` deletes the build folder and the generated pages, leaving only `notes/` in `source/node-reference/`.
 - **Hand-written notes:** add `source/node-reference/notes/<NodeName>.md`. It is included at the end of that node's page.
 
+## Changelog
+
+`source/references/changelog.md` lists the pull requests merged in Meshroom and AliceVision since the previous release, with a link to each one.
+It is written by `scripts/changelog.py` from local clones of both repositories, and committed:
+
+```bash
+python scripts/changelog.py --meshroom ../Meshroom --alicevision ../AliceVision
+```
+
+Run it again before a release, with `--meshroom-from` and `--alicevision-from` set to the tags of the previous release (see `--help`).
+The pull requests are sorted into groups from keywords of their titles: check the groups and move a line by hand if needed.
+
 ## Repository layout
 
 | Path | Content |
 |---|---|
 | `source/` | Manual pages (MyST Markdown), images and Sphinx configuration (`conf.py`) |
-| `source/<section>/` | One folder per part of the manual (the menu is set in `source/index.md`): `getting-started/`, `user-guide/`, `pipelines/`, `command-line/`, `rendering-farms/`, `capturing/`, `faq/`, `more/`, `references/`, `glossary/`, `about/` |
+| `source/<section>/` | One folder per part of the manual (the menu is set in `source/index.md`): `getting-started/`, `user-guide/`, `developer-guide/`, `pipelines/`, `command-line/`, `rendering-farms/`, `capturing/`, `faq/`, `more/`, `references/`, `glossary/`, `about/` |
 | `source/node-reference/` | Node reference, generated at build time (only the hand-written `notes/` are committed) |
-| `source/_static/` | Logo, animated banner and custom CSS for the HTML theme |
+| `source/_static/` | Logo, animated banner, custom CSS and the image zoom script for the HTML theme |
 | `source/_ext/` | Sphinx extension generating the node reference |
+| `scripts/` | `changelog.py`, which writes the changelog page |
 | `.github/workflows/` | CI: builds the manual on every pull request |
 | `.readthedocs.yaml` | Read the Docs build (HTML and PDF) |
 

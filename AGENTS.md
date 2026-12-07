@@ -9,6 +9,7 @@ The user manual of [Meshroom](https://github.com/alicevision/Meshroom), publishe
 - Pages are [MyST Markdown](https://myst-parser.readthedocs.io/) in `source/`, built with Sphinx and the Furo theme.
 - `source/conf.py` holds the Sphinx configuration, including the documented Meshroom version (`release`).
 - `source/node-reference/*.md` is generated at every build by the Sphinx extension `source/_ext/node_reference.py`, from the Meshroom and AliceVision commits set in `node_reference_sources` in `conf.py`. These pages are git-ignored: never edit or commit them. Change the extension, or the hand-written notes in `source/node-reference/notes/<Node>.md`.
+- `source/references/changelog.md` is written by `scripts/changelog.py` from the git history of Meshroom and AliceVision, then committed. Regenerate it rather than editing the list by hand, except to move a misgrouped line.
 - The manual is being reworked for Meshroom 2026. Some pages still describe older versions.
 
 ## Build and test
@@ -40,7 +41,7 @@ The first build needs network access to download the node descriptions; see the 
 
 When a change affects how the repository is built, tested, structured or contributed to, update in the same commit:
 
-- `README.md`: build, test, node reference and repository layout sections
+- `README.md`: build, test, node reference, changelog and repository layout sections
 - `CONTRIBUTING.md`: writing conventions and pull request checks
 - `AGENTS.md`: this file
 - `.github/workflows/` and `.readthedocs.yaml`: when build steps or requirements change
