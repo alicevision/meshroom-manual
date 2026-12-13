@@ -1,21 +1,15 @@
 # `meshroom_status`
 
-not included in binary release
+Show the state of the nodes of a project, for example to check a computation from a script.
 
-Query the status of nodes in a Graph of processes.
-
-```{eval-rst}
-.. list-table:: arguments
-    :header-rows: 1
-
-    * - argument
-      - description
-    * - graphFile
-      - Filepath to a graph file.
-    * - ``--node``
-      - Process the node alone.
-    * - ``--toNode``
-      - Process the node and all previous nodes needed.
-    * - ``--verbose``
-      - Print full status information.
+```bash
+meshroom_status /path/to/project.mg
+meshroom_status /path/to/project.mg --node Meshing_1
 ```
+
+| Option | What it does |
+|---|---|
+| `GRAPHFILE.mg` | The project. |
+| `--node NODE` | Show only this node. |
+| `--toNode NODE` | Show this node and the nodes it needs. |
+| `-v`, `--verbose` | Level of the messages. |

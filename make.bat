@@ -27,7 +27,7 @@ if errorlevel 9009 (
 
 %SPHINXBUILD% -M %1 %SOURCEDIR% %BUILDDIR% %SPHINXOPTS%
 REM Also delete the node reference pages that each build generates into source\.
-if "%1" == "clean" del /q %SOURCEDIR%\feature-documentation\nodes\*.md 2>NUL
+if "%1" == "clean" del /q %SOURCEDIR%\node-reference\*.md 2>NUL
 goto end
 
 :help

@@ -1,21 +1,12 @@
 # Share your model
 
-(A build in upload module is on the wishlist. Read github)
+Before you share a model, you may want to:
 
-clip area
+- remove the parts you do not need, for example with Blender or MeshLab (see {doc}`/more/view-edit/view-edit`)
+- reduce the number of triangles, with the `MeshDecimate` node
+- reduce the size of the texture, with the **Texture Side** setting of `Texturing`
 
-reduce polycount
+Then you can publish it on a website for 3D models, such as [Sketchfab](https://sketchfab.com/).
+The `SketchfabUpload` node can upload a model to Sketchfab directly from Meshroom.
 
-reduce resolution
-
-[https://sketchfab.com/](https://sketchfab.com/)
-
-Short description
-
-[https://www.thingiverse.com/](https://www.thingiverse.com/)
-
-[https://pointscene.com/](https://pointscene.com/)
-
-[https://www.pointbox.xyz/](https://www.pointbox.xyz/)
-
-and more…
+To 3D print a model, see {doc}`/more/print/print`.

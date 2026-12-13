@@ -1,18 +1,16 @@
-# FAQ from GH-Wiki
+# FAQ
+
+Answers to common questions and problems.
+If you do not find your answer here, search the [Meshroom issues](https://github.com/alicevision/Meshroom/issues) on GitHub, or ask on the [forum](https://groups.google.com/g/alicevision).
 
 ```{toctree}
 :maxdepth: 1
 
-crashed-at-meshing/crashed-at-meshing
-depthmap-slow/depthmap-slow
-graph-external/graph-external
+troubleshooting/troubleshooting
 image-import-problem/image-import-problem
-large-dataset/large-dataset
-multi-camera-rig/multi-camera-rig
-needs-cuda/needs-cuda
 reconstruction-parameters/reconstruction-parameters
 structurefrommotion-fails/structurefrommotion-fails
-supported-image-formats/supported-image-formats
+large-dataset/large-dataset
+multi-camera-rig/multi-camera-rig
 texturing-after-retopology/texturing-after-retopology
-troubleshooting/troubleshooting
 ```

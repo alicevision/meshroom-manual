@@ -1,39 +1,26 @@
 # Images cannot be imported
 
-If you have recently installed Meshroom and you are sure that images are
-not corrupted then install `Microsoft Visual C++ Update 3`.
+## The images do not appear
 
-The import module from AliceVision has problems parsing corrupted image
-files. Some mobile phone cameras and action cams/small cameras like the
-CGO3+ from Yuneec produce images which are not valid. Most image viewers
-and editing software can handle minor inconsistencies.
+- Check the format of your images, see {doc}`/user-guide/supported-formats`.
+- Avoid special characters and non-ASCII characters in the paths of the images.
+- On Windows, do not run Meshroom as administrator: drag and drop is disabled.
+- Use **File > Import Images** instead of drag and drop.
 
-Use tools like [Bad Peggy] to [check for errors] in your image files.
+## The images are corrupted
 
-e.g. "*...extraneous bytes before marker 0xdb*".
+Some cameras, phones and drones write images with small errors.
+Most image viewers ignore them, but AliceVision may fail to read them, with errors such as "extraneous bytes before marker" or "Missing EOI marker".
 
-or "Truncated File - Missing EOI marker" on a raspberry camera
+To fix them, convert the images again with an image tool, such as ImageMagick or IrfanView (batch conversion), with a quality of 100%.
 
-To fix this problem, you need to bulk convert your dataset (this is why
-downscaling worked too). You can use IrfranView
-`File->Batch Conversion` or Imagemagick. Make sure you set the quality
-to 100%. Now you can add the images to Meshroom (assuming the camera is
-in the sensor db).
+## The camera is not recognized
 
-\--
+The icon at the top left of each image in the {doc}`Image Gallery </user-guide/import-images>` shows if the camera is known.
+If it is yellow, orange or red:
 
-**drag and drop of images does not work** ([#149]) mouse over the with
-any photos the cursor is disabled and dropping photos into the viewport
-has no effect. Do you run Meshroom as admin? If yes, that's the cause.
-Windows disables drag and drop on applications being run as admin.
+- Check that the images still have their metadata (EXIF).
+  Some tools remove it when they edit or resize the images.
+- Add your camera to the sensor database, see [Sensor database](/user-guide/import-images.md#sensor-database).
 
-\--
-
-Note: avoid special characters/non-ASCII characters in Meshroom and
-images file paths ([#209])
-
-[#149]: https://github.com/alicevision/meshroom/issues/149
-[#209]: https://github.com/alicevision/meshroom/issues/209
-[bad peggy]: https://www.coderslagoon.com/
-[check for errors]: http://openpreservation.org/blog/2016/11/29/jpegvalidation/
-[microsoft visual c++ update 3]: https://www.microsoft.com/ru-ru/download/details.aspx?id=53840
+Meshroom can still reconstruct images with an unknown camera, but the result may be worse.

@@ -1,29 +1,23 @@
-# Multi Camera Rig
+# Multi-camera rig
 
-If you shoot a static dataset with a moving rig of cameras (cameras
-rigidly fixed together with shutter synchronization), you can declare
-this constraint to the reconstruction algorithm.
+A rig is a set of cameras fixed together, which take their photos at the same time.
+If you tell Meshroom which images come from the same shot of the rig, it uses the fixed position of the cameras in the rig to get a better reconstruction.
 
-Currently, there is no solution to declare this constraint directly
-within the Meshroom UI, but you can use the following file naming
-convention:
+Put the images in folders like this:
 
-```
-+ rig/  # "rig" folder
-|-+ 0/  # sub-folder with the index of the camera (starting at 0)
-|---- DSC_0001.JPG  # Your camera filename (the is no constraint on the filename, here "DSC_" prefix is just an example)
-|---- DSC_0002.JPG
-|-+ 1/ # sub-folder with the index of the camera
-|---- DSC_0001.JPG
-|---- DSC_0002.JPG
+```text
+rig/            a folder whose name starts with "rig"
+├── 0/          one folder per camera, numbered from 0
+│   ├── DSC_0001.JPG
+│   └── DSC_0002.JPG
+└── 1/
+    ├── DSC_0001.JPG
+    └── DSC_0002.JPG
 ```
 
-All images with the same name in different "rig/cameraIndex" folder will
-be declared linked together by the same transformation. So in this
-example, the relative pose between the 2 "DSC_0001.JPG" images from the
-camera 0 and camera 1 will be the same than between the 2 "DSC_0002.JPG"
-images.
+Images with the same name in the different camera folders are from the same shot.
+In this example, the two `DSC_0001.JPG` images were taken at the same time.
+The file names can be anything, but they must be the same in each camera folder.
 
-When you drop your images into Meshroom, this constraint will be
-recognized and you will be able to see it in the `CameraInit` node
-(see `Rig` and `Rig Sub-Pose` of the `Viewpoints` parameter).
+Import the `rig` folder in Meshroom.
+In `CameraInit`, the **Rig** and **Rig Sub-Pose** settings of each image show the rig and the camera.

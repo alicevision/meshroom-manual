@@ -1,23 +1,16 @@
 # `meshroom_statistics`
 
-not included in binary release
+Show the CPU, RAM and GPU used by the nodes of a project.
+It is the same data as the **Statistics** tab of the {doc}`Node Editor </user-guide/node-editor>`.
 
-Query the status of nodes in a Graph of processes.
-
-```{eval-rst}
-.. list-table:: arguments
-    :header-rows: 1
-
-    * - argument
-      - description
-    * - graphFile
-      - Filepath to a graph file.
-    * - ``--node``
-      - Process the node alone.
-    * - ``--graph``
-      - Process the node and all previous nodes needed.
-    * - ``--exportHtml``
-      - Filepath to the output html file.
-    * - ``--verbose``
-      - Print full status information.
+```bash
+meshroom_statistics /path/to/project.mg --graph Texturing_1 --exportHtml stats.html
 ```
+
+| Option | What it does |
+|---|---|
+| `GRAPHFILE.mg` | The project. |
+| `--node NODE` | Show only this node. |
+| `--graph NODE` | Show this node and the nodes it needs. |
+| `--exportHtml FILE` | Write the statistics as charts in an HTML file. |
+| `-v`, `--verbose` | Level of the messages. |

@@ -20,6 +20,20 @@ If this is the first time you are using photogrammetry software, read the follow
 - Avoid shaky, blurry, or warped images.
 - The more images you have, the better. You can always filter out repetitive or poor quality images to reduce processing time.
 
-**Details**
+## Video
 
-**Tutorials**
+For camera tracking, or to scan with a video:
+
+- Use a high shutter speed to avoid motion blur.
+- Move slowly and smoothly.
+- Avoid zooming during the shot.
+- Shoot a lens grid (a checkerboard filling the frame) with the same lens and focus, to calibrate the lens.
+  See {doc}`/pipelines/camera-tracking`.
+
+## Special captures
+
+- Object on a turntable: see {doc}`/pipelines/object`.
+- HDR panorama: see {doc}`/pipelines/hdr`.
+- Photometric stereo: see {doc}`/pipelines/photometric-stereo`.
+- Several cameras fixed together: see {doc}`/faq/multi-camera-rig/multi-camera-rig`.
+- To control your camera from a computer, see {doc}`/more/tethering/tethering`.

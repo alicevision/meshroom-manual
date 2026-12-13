@@ -1,20 +1,11 @@
-# Large scale dataset
+# Large datasets
 
-> Can I use Meshroom on large datasets with more than 1000 images?
+> Can I use Meshroom with more than 1000 images?
 
-Yes, the pipeline performance scales almost linearly. We recommend
-adjusting the SfM parameters to be a bit more strict, as you know that
-you have a good density / good connections between images. There are 2
-global thresholds on the Meshing node (`maxInputPoints` and
-`maxPoints`) that may need to be adjusted depending on the
-density/quality you need and the amount of RAM available on the computer
-you use.
+Yes.
+The computation time grows about linearly with the number of images.
 
-> Can I use Meshroom on renderfarm?
-
-Meshroom has been designed to be used on renderfarm. It should be quite
-straightforward to create a new submitter, see the [available
-submitters][available submitters] as examples. Contact us if you need more information to use
-it with a new renderfarm system.
-
-[available submitters]: https://github.com/alicevision/meshroom/tree/develop/meshroom/submitters
+- The images must overlap well, see {doc}`/capturing/capturing`.
+- In `Meshing`, **Max Input Points** and **Max Points** limit the number of points used to build the mesh.
+  Increase them for more details if you have enough RAM, or reduce them if `Meshing` runs out of memory.
+- Use a {doc}`render farm </rendering-farms/submitters>`: many nodes are split into chunks that can run on several computers at the same time.

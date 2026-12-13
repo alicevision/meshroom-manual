@@ -1,104 +1,47 @@
 # Linux
 
-1. Extract the .tar.gz file in any folder.
+Meshroom runs on Linux x86_64 distributions with glibc 2.35 or newer, for example Ubuntu 22.04, Debian 12 or Rocky Linux 9.
+
+1. Download the Linux archive (`.tar.gz`) from the [releases page](https://github.com/alicevision/Meshroom/releases).
+2. Extract it:
+
+   ```bash
+   tar -xzf Meshroom-<version>-linux.tar.gz
+   ```
+
+3. Start Meshroom from the extracted folder:
+
+   ```bash
+   cd Meshroom-<version>
+   ./Meshroom
+   ```
+
+You can open a project or import images directly from the command line:
 
 ```bash
-tar -xf Meshroom-20XX.Y.Z-linux-cudaCC.tar.gz
-
-cd Meshroom-20XX.Y.Z
+./Meshroom myProject.mg
+./Meshroom --import /path/to/images --pipeline photogrammetry
+./Meshroom --help
 ```
 
-2. From this folder run:
+## Missing system libraries
+
+Meshroom needs the usual X11 and OpenGL libraries of your system.
+If Meshroom does not start and shows an error about the "Qt platform plugin", install them.
+On Debian and Ubuntu:
 
 ```bash
-./Meshroom
+sudo apt-get install libgl1 libegl1 libopengl0 libfontconfig1 libglib2.0-0 libdbus-1-3 \
+  libxcb-cursor0 libxcb-xinerama0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 \
+  libxcb-randr0 libxcb-render-util0 libxcb-shape0 libxkbcommon-x11-0
 ```
 
-to launch the GUI.
+## Black or empty window
 
-## From The Arch User Repository
+On some computers, the window stays black because the wrong OpenGL driver is used.
+Make sure the NVIDIA driver is installed and used by your desktop session.
 
-```bash
-yay --needed -S popsift uncertainty-framework cuda
+## Community packages
 
-yay -S meshroom-bin
-
-Meshroom
-```
-
-See the [AUR page](https://aur.archlinux.org/packages/meshroom-bin/) for more information.
-
-## Set up environment
-
-Meshroom requires a build of AliceVision and need to have [AliceVision](https://github.com/alicevision/AliceVision) installation in your `PATH` and `LD_LIBRARY_PATH`.
-
-Your `PATH` should contain the folder where the AliveVision binaries can be found.
-Suppose ALICEVISION_INSTALL contains the directory where the library is installed, then
-
-```bash
-PATH=$PATH:${ALICEVISION_INSTALL}/bin
-```
-
-:::{note}
-On some distributions (e.g Ubuntu), you may have conflicts between native drivers and mesa drivers, resulting in an empty black window. In that case, you need to force usage of native drivers by adding them to the `LD_LIBRARY_PATH`:
-
-```bash
-LD_LIBRARY_PATH=/usr/lib/nvidia-340:$LD_LIBRARY_PATH
-```
-
-You may need to adjust the folder `/usr/lib/nvidia-340` with the correct driver version (e.g. `330`, `350` etc..).
-:::
-
-We suggest to create a bash executable `meshroom.sh` in the root of the meshroom folder to ease the task:
-
-```bash
-#!/bin/bash
-
-# this should point to the installation folder of AliceVision, for the pre-built binaries
-# it would be the full path to the folder aliceVision
-export ALICEVISION_INSTALL=/path/to/aliceVision
-
-# if you are using the plugins, here list all the paths to find them
-#f or the pre-built binaries it is the full path to the folder qtPlugins/qml/
-export QML2_IMPORT_PATH=/path/to/qmlAlembic/build/install/qml:/path/to/QtAliceVision/build/install/qml:/path/to/QtOIIO/build/install/qml/:$QML2_IMPORT_PATH
-
-# location of the sensor database
-export ALICEVISION_SENSOR_DB=${ALICEVISION_INSTALL}/share/aliceVision/cameraSensors.db
-
-# adjust according to your driver and cuda version
-export LD_LIBRARY_PATH=${ALICEVISION_INSTALL}/lib:/usr/lib/nvidia-384:/usr/local/cuda-8.0/lib64/:$LD_LIBRARY_PATH
-
-# the meshroom path (the current directory)
-export MESHROOMPATH=$PWD
-
-# this line launch whatever script and relevant options that are given as input ($@)
-PYTHONPATH=${MESHROOMPATH} PATH=$PATH:${ALICEVISION_INSTALL}/bin python ${MESHROOMPATH}/$@
-```
-
-Then you can also create an executable `meshroom_ui.sh` to launch the GUI:
-
-```bash
-#!/bin/bash
-./meshroom.sh meshroom/ui $@
-```
-
-Don't forget to make the two files executable:
-
-```bash
-chmod +x meshroom.sh meshroom_ui.sh
-```
-
-## Launch the User Interface
-
-To launch the user interface simply use the previous shell script:
-
-```bash
-# launch the gui
-./meshroom_ui
-
-# launch the gui with e.g. a given Project
-./meshroom_ui --project myProject.mg
-
-# launch with --help for the list of supported parameters
-./meshroom_ui --help
-```
+Some distributions have community packages of Meshroom, for example on the Arch User Repository (AUR).
+They are not maintained by the Meshroom team and may be out of date.

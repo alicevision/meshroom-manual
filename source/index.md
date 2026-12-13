@@ -23,6 +23,7 @@ AliceVision is a Photogrammetric Computer Vision Framework which provides 3D Rec
 :hidden: true
 :maxdepth: 2
 
+getting-started/whats-new
 getting-started/requirements
 getting-started/install/index
 getting-started/first-reconstruction
@@ -34,6 +35,7 @@ getting-started/first-reconstruction
 :maxdepth: 2
 
 user-guide/index
+developer-guide/index
 node-reference/index
 rendering-farms/submitters
 pipelines/index
@@ -55,6 +57,7 @@ more/more
 :hidden: true
 :maxdepth: 2
 
+references/changelog
 references/zreferences
 glossary/glossary
 ```
