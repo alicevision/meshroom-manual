@@ -30,8 +30,13 @@ To learn how nodes work, see {doc}`nodes`.
   Double-click the node to show its result in the Image Viewer or the 3D Viewer.
 - A **comment icon** means the node has a comment.
   Hover it to read the comment.
-- A **flask icon** means the node is in beta version.
-  A **badge icon** means the node comes from a user plugin, not maintained by the Meshroom team.
+- An orange title with a **flask icon** means the node is in beta version.
+  A dark red title with a **badge icon** means the node comes from a user plugin, not maintained by the Meshroom team.
+
+  ```{image} /images/user-guide/graph-beta-user.png
+  :alt: A beta node with an orange title and a user node with a dark red title
+  ```
+
 - Hover the bottom of a node and click the arrow to show or hide its settings as pins.
 
 ### Select nodes
