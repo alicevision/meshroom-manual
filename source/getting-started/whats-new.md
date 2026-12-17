@@ -12,6 +12,7 @@ For the full list with a link to each change, see the {doc}`/references/changelo
 - In the {doc}`Image Viewer </user-guide/2dviewer>`: histogram, waveform and vector scope, and a timeline in the Sequence Player.
 - In the {doc}`Graph Editor </user-guide/graph-editor>`: backdrops, node search with `Tab`, buttons above the selected node, and renaming nodes.
 - In the {doc}`Node Editor </user-guide/node-editor>`: a Files tab, groups you can fold, and tables.
+- Nodes and pipelines grouped in sub-menus, with new categories.
 - **File > Save New Version** and templates saved as `.mgt` files.
 
 ## Plugins

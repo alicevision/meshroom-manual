@@ -143,8 +143,8 @@ They are stored in the header of the `.mgt` file:
 
 | Key | Meaning | Default |
 |---|---|---|
-| `label` | Name shown on the home page. | The file name split on capitals: `panoramaHdr` gives "Panorama Hdr". |
-| `category` | Group on the home page. The usual categories have a fixed color; other names get a color computed from the name. | No category |
+| `label` | Name shown on the home page and in the menus. | The file name split on capitals: `panoramaHdr` gives "Panorama Hdr". |
+| `category` | Group on the home page, and sub-menu in **File > New Pipeline** and in the node menu. The usual categories have a fixed color; other names get a color computed from the name. | `Other` |
 | `icon` | Name of a [Material Icon](https://fonts.google.com/icons), for example `photo_camera`. | No icon |
 | `description` | Tooltip on the home page. | None |
 

@@ -74,6 +74,7 @@ Type a few letters to search for a node by name.
 ::::
 
 The **Pipelines** category adds all the nodes of a pipeline at once.
+The pipelines are grouped by category, as on the home page.
 
 You can also drag and drop images or a project file onto the Graph Editor.
 
