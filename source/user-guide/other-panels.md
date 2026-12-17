@@ -50,11 +50,20 @@ The output of the script is shown on the right.
 ## Curve Editor
 
 ```{image} /images/user-guide/panel-curveeditor.png
-:alt: Curve Editor
+:alt: Curve Editor with the position and rotation of a camera
 ```
 
 The Curve Editor shows values that change over time as curves, for example the position and rotation of a camera along a video.
 Drop an SfMData file (`.sfm`, `.abc`, `.usda`) on it to show the camera path of a camera tracking.
+
+The list on the left shows the value of each curve at the playhead.
+
+A curve can have an envelope, a colored area that shows how much its values vary.
+A color band at the top can show one more value along the frames.
+
+```{image} /images/user-guide/curve-editor-envelopes.png
+:alt: Two curves with their envelopes, and a color band at the top
+```
 
 | Action | Mouse or key |
 |---|---|
