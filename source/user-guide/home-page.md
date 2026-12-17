@@ -10,6 +10,8 @@ To come back to the home page from a project, click the **Home** button at the t
 ```
 
 1. **Links** to this manual, the release notes and the Meshroom website.
+   Below them, **Plugin Manager** opens the {doc}`Plugin Manager <plugins>`.
+   When a newer version of Meshroom is available, a card shows it: click it to open its release page.
 2. **New Project**: the pipelines you can start from, grouped by category.
 3. **Empty project**: a project with no node, to build your own graph.
 4. **Filters**: show only the projects in a given state.

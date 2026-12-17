@@ -5,7 +5,7 @@ For the full list with a link to each change, see the {doc}`/references/changelo
 
 ## Interface
 
-- A new {doc}`home page </user-guide/home-page>`: pipelines grouped by category, and recent projects with their state.
+- A new {doc}`home page </user-guide/home-page>`: pipelines grouped by category, recent projects with their state, the Plugin Manager and a card when a new version is available.
 - {doc}`Panels </user-guide/panels>` you can move, split and float, and saved workspaces.
 - A new {doc}`3D Viewer </user-guide/3dviewer>`, with an inspector, PBR shading and USD files.
 - New panels: the {doc}`Curve Editor and the Text Viewer </user-guide/other-panels>`.

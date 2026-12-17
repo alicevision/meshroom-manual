@@ -13,7 +13,7 @@ They are not included in Meshroom because they are large and have their own requ
 
 ## Plugin Manager
 
-Click the puzzle button at the top right of the main window to open the Plugin Manager.
+Click the puzzle button at the top right of the main window, or **Plugin Manager** on the home page, to open the Plugin Manager.
 
 ```{image} /images/user-guide/plugin-manager.png
 :alt: Plugin Manager with the details of the mrSegmentation plugin
