@@ -89,6 +89,7 @@ Right-click a node to open its menu.
 | Entry | Action |
 |---|---|
 | Compute, Submit | Compute the node, or send it to a render farm. Other entries appear while it is computing: Stop, Cancel, Interrupt Job, Retry Error Tasks. |
+| Unlock Node | Unlock a node that stays locked, for example after a crash. |
 | Open Folder | Open the folder of the node results. |
 | Cut, Copy, Paste Node(s) | Use the clipboard. |
 | Disconnect Node(s) | Remove all the edges of the selected nodes. |
@@ -134,7 +135,8 @@ The toolbar is at the bottom left of the Graph Editor.
 The menu at the top right of the Graph Editor has more options:
 
 - **Refresh Nodes Status** reads the state of the nodes from the disk again.
-- **Clear Pending Status** and **Force Unlock Nodes** fix nodes that stay locked, for example after a crash.
+- **Clear Pending Status** and **Unlock Selected Node** fix nodes that stay locked, for example after a crash.
+  See {doc}`start`.
 - **Auto Layout Depth** and **Refresh Nodes Method** change how the graph is laid out and refreshed.
 
 ## Keyboard shortcuts
