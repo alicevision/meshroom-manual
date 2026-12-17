@@ -19,6 +19,7 @@ Most shortcuts only work when the mouse is over the panel, or after you click in
 | `Ctrl` + `Shift` + `Z` | Redo |
 | `Ctrl` + `F` | Full screen |
 | `Ctrl` + `Shift` + `R` | Reload the source code of the plugins |
+| `Ctrl` + `Shift` + `P` | Switch between the dark and light colors |
 | `F1` | About Meshroom |
 :::
 
@@ -45,6 +46,8 @@ Most shortcuts only work when the mouse is over the panel, or after you click in
 |---|---|
 | `Alt` + left arrow | Previous image group |
 | `Alt` + right arrow | Next image group |
+| `Delete` | Remove the selected images |
+| `Shift` + `Delete` | Remove all the images of the group |
 :::
 
 :::{dropdown} Image Viewer
@@ -52,9 +55,14 @@ Most shortcuts only work when the mouse is over the panel, or after you click in
 | Key | Action |
 |---|---|
 | `R`, `G`, `B`, `A` | Show only the red, green, blue or alpha channel. Press again to show all the channels. |
+| `F` | Fit the image in the view |
+| `1` | Show the image at its real size |
 | `I` | Show or hide the image metadata |
 | `S` | Switch between the input images and the output of the node |
 | `Space` | Play or pause the Sequence Player |
+| `Ctrl` + `A` | Select all the shapes |
+| `Delete` | Remove the selected shapes |
+| `Esc` | Clear the selection of shapes |
 :::
 
 :::{dropdown} 3D Viewer
