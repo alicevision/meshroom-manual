@@ -18,6 +18,7 @@ For the full list with a link to each change, see the {doc}`/references/changelo
 
 - The {doc}`Plugin Manager </user-guide/plugins>` and the `meshroom_plugins` command install plugins from meshroomHub.
 - Plugins can bring their own Python environment, data files and settings.
+- Plugins can add their own {doc}`menus </developer-guide/menus>`.
 - New node types for developers: input, output and inline nodes. See {doc}`/developer-guide/index`.
 
 ## Pipelines

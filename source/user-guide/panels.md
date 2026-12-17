@@ -29,6 +29,9 @@ Meshroom remembers the last layout when you close it.
 
 ## Menus
 
+Plugins can add their own menus between **Process** and **Help**.
+To write one, see {doc}`/developer-guide/menus`.
+
 ::::{tab-set}
 
 :::{tab-item} File

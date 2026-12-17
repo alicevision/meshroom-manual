@@ -1,6 +1,6 @@
 # Plugins
 
-A plugin adds nodes, pipelines or render farm submitters to Meshroom.
+A plugin adds nodes, pipelines, menus or render farm submitters to Meshroom.
 
 Meshroom comes with two plugins:
 
