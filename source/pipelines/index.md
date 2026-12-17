@@ -36,7 +36,6 @@ Without them, the missing nodes are shown as unknown nodes and cannot be compute
 | {doc}`Photogrammetry And Camera Tracking <camera-tracking>` | Uses extra photos of the set to help the tracking. | NVIDIA GPU, mrSegmentation, mrBlenderSfmRenderer |
 | {doc}`Nodal Camera Tracking <camera-tracking>` | For a camera that only rotates, on a tripod head. With or without a lens grid. | mrSegmentation, mrBlenderSfmRenderer |
 | {doc}`Camera Tracking Depth <camera-tracking>` | Uses depth estimated by machine learning to help the tracking. | NVIDIA GPU, mrSegmentation, mrBlenderSfmRenderer, mrIntrinsicImageDecomposition |
-| {doc}`Camera Tracking Roma <camera-tracking>` | Uses dense machine learning matching, for difficult shots. | mrSegmentation, mrBlenderSfmRenderer, mrRomatch |
 | {doc}`Camera Tracking Lidar With Mesh Resection <camera-tracking>` | Aligns the shot on a LiDAR mesh of the set. | mrSegmentation, mrBlenderSfmRenderer |
 | {doc}`Camera Tracking Lidar Experimental <camera-tracking>` | Uses LiDAR and survey data. Experimental. | mrSegmentation, mrBlenderSfmRenderer |
 | Legacy versions | The camera tracking pipelines of Meshroom 2025 and older. | |

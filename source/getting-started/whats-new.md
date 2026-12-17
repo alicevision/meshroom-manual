@@ -26,7 +26,7 @@ For the full list with a link to each change, see the {doc}`/references/changelo
 
 - A new default {doc}`photogrammetry </pipelines/photogrammetry>` pipeline, with a modular SfM (`SfMBootStrapping` and `SfMExpanding`).
   The old one is the **Photogrammetry Legacy** pipeline.
-- New {doc}`camera tracking </pipelines/camera-tracking>` pipelines: with depth priors, with RoMa matching, with LiDAR data, and nodal tracking.
+- New {doc}`camera tracking </pipelines/camera-tracking>` pipelines: with depth priors, with LiDAR data, and nodal tracking.
 - {doc}`Object reconstruction </pipelines/object>` with automatic masks from a text prompt.
 - {doc}`LiDAR </pipelines/lidar>` meshing from E57 files.
 - USD everywhere: scenes are saved as `.usda` files, and meshes can be exported to USD and glTF.
