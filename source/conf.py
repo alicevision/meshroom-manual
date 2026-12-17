@@ -30,8 +30,8 @@ extensions = [
 # Repositories and commits the node reference is generated from (see _ext/node_reference.py).
 # Update both commits to the release tags when documenting a new Meshroom release.
 node_reference_sources = {
-    'meshroom': ('https://github.com/alicevision/Meshroom.git', 'cb981eaa1f70234d216b8692e74d3e528d3e2bfd'),
-    'alicevision': ('https://github.com/alicevision/AliceVision.git', '659b330303b6a19b64760486b1329d5423029fba'),
+    'meshroom': ('https://github.com/alicevision/Meshroom.git', 'b246f91ac02c8330d8b11c6c5888a60b3cd5cc75'),
+    'alicevision': ('https://github.com/alicevision/AliceVision.git', '16d1f5db4ab07c61d7e320e2f80561bd80929a51'),
 }
 
 # Section labels are '<doc path>:<title>' so identical titles on different pages don't clash.
