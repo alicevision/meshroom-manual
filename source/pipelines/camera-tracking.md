@@ -22,7 +22,6 @@ See {doc}`/user-guide/plugins`.
 | **Photogrammetry And Camera Tracking** | You also took photos of the set. They help to find the camera and give a better mesh of the set. |
 | **Nodal Camera Tracking** | The camera only rotates, for example on a tripod head. Normal tracking needs the camera to move. With or without a lens grid. |
 | **Camera Tracking Depth** | The shot has little camera motion or few details. Depth estimated by machine learning (MoGe) helps. Needs the mrIntrinsicImageDecomposition plugin. |
-| **Camera Tracking Roma** | Difficult shots: blur, few details, large changes of view. Uses RoMa dense matching. Needs the mrRomatch plugin. |
 | **Camera Tracking Lidar With Mesh Resection** | You have a LiDAR scan of the set. You align some frames on the LiDAR mesh by hand, then the whole shot is tracked in the LiDAR space. |
 | **Camera Tracking Lidar Experimental** | Uses LiDAR data and survey points. Experimental. |
 

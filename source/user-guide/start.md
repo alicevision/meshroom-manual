@@ -71,7 +71,8 @@ See {doc}`/rendering-farms/submitters`.
 ## Fix locked nodes
 
 If Meshroom crashes or is closed during a computation, some nodes may stay in the waiting or running state.
-To fix them, open the menu at the top right of the Graph Editor:
+To fix them, select the nodes and open the menu at the top right of the Graph Editor:
 
 - **Clear Pending Status** resets the nodes that wait for a computation that will never start.
-- **Force Unlock Nodes** unlocks the nodes so you can change them.
+- **Unlock Selected Node** unlocks the nodes so you can change them.
+  You can also right-click a node and select **Unlock Node**.

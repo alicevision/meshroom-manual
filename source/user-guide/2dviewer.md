@@ -67,6 +67,7 @@ For photometric stereo results, **Display Phong Lighting** shows the normal and 
 ```
 
 The Sequence Player plays the images of the gallery, or of a node output, as a video.
+The frames are in the same order as in the gallery, and the player follows the image you select there.
 Use it for videos and image sequences, for example in camera tracking.
 
 - `Space` plays and pauses.

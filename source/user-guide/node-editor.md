@@ -14,6 +14,18 @@ The header shows:
 - a **search** button to find a setting by name.
 - a **menu** to filter the settings and to open the cache folder of the node.
 
+The header is orange for a node in beta version:
+
+```{image} /images/user-guide/node-editor-beta.png
+:alt: Orange header of a beta node
+```
+
+It is dark red for a node that comes from a user plugin, not maintained by the Meshroom team:
+
+```{image} /images/user-guide/node-editor-user.png
+:alt: Dark red header of a user node
+```
+
 The tabs at the bottom show the different views of the node.
 
 ::::{tab-set}

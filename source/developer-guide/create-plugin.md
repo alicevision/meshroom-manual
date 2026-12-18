@@ -1,6 +1,6 @@
 # Plugins
 
-A plugin is a set of nodes, pipeline templates and render farm submitters, with their own dependencies.
+A plugin is a set of nodes, pipeline templates, menus and render farm submitters, with their own dependencies.
 Meshroom only needs a `meshroom` folder: the rest of the plugin can have any structure.
 
 ## Folder structure
@@ -15,6 +15,7 @@ myPlugin/                    plugin root folder
 │   ├── otherNodes/          another set of nodes
 │   │   ├── __init__.py
 │   │   └── NodeC.py
+│   ├── menu.py              optional: menus of the plugin
 │   ├── myTemplate1.mgt      pipeline templates
 │   └── myTemplate2.mgt
 ├── pyproject.toml           optional: metadata, dependencies, environment
@@ -25,6 +26,7 @@ myPlugin/                    plugin root folder
 - Each Python package in `meshroom/` is a set of nodes.
   Name each node file like its class, in UpperCamelCase: `NodeA.py` contains `class NodeA`.
 - Each `.mgt` file in `meshroom/` is a pipeline template, shown on the home page.
+- `menu.py` adds menus to the menu bar, see {doc}`menus`.
 - Submitters are found in the same way as nodes, see {doc}`/rendering-farms/submitters`.
 
 ## Load a plugin
@@ -141,8 +143,8 @@ They are stored in the header of the `.mgt` file:
 
 | Key | Meaning | Default |
 |---|---|---|
-| `label` | Name shown on the home page. | The file name split on capitals: `panoramaHdr` gives "Panorama Hdr". |
-| `category` | Group on the home page. The usual categories have a fixed color; other names get a color computed from the name. | No category |
+| `label` | Name shown on the home page and in the menus. | The file name split on capitals: `panoramaHdr` gives "Panorama Hdr". |
+| `category` | Group on the home page, and sub-menu in **File > New Pipeline** and in the node menu. The usual categories have a fixed color; other names get a color computed from the name. | `Other` |
 | `icon` | Name of a [Material Icon](https://fonts.google.com/icons), for example `photo_camera`. | No icon |
 | `description` | Tooltip on the home page. | None |
 

@@ -18,5 +18,6 @@ meshroom_compute /path/to/project.mg --toNode Meshing_1
 | `--cache FOLDER` | Use another cache folder. |
 | `--extern` | Used by render farms: the node was submitted from Meshroom. |
 | `--preprocess`, `--postprocess` | Used by render farms: run the step before or after the chunks of the node. |
+| `--printProcessLogs` | Also print the logs of the chunks in the terminal while they are computed, for example to read them in the logs of a render farm. Only used with `--node`. |
 | `--inCurrentEnv` | Run the node in the current environment, without the environment of its plugin. |
 | `-v`, `--verbose` | Level of the messages. |

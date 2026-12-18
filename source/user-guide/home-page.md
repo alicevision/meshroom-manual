@@ -10,12 +10,15 @@ To come back to the home page from a project, click the **Home** button at the t
 ```
 
 1. **Links** to this manual, the release notes and the Meshroom website.
-2. **New Project**: the pipelines you can start from, grouped by category.
-3. **Empty project**: a project with no node, to build your own graph.
-4. **Filters**: show only the projects in a given state.
-5. **Projects**: the projects you opened recently, most recent first.
-6. **Open**: open a project file (`.mg`) that is not in the list.
-7. **Project card**: click it to open the project.
+2. **Plugin Manager**: install and update {doc}`plugins <plugins>`.
+3. **News**: this card appears when a newer version of Meshroom is available.
+   Click it to open the release page.
+4. **New Project**: the pipelines you can start from, grouped by category.
+5. **Empty project**: a project with no node, to build your own graph.
+6. **Filters**: show only the projects in a given state.
+7. **Projects**: the projects you opened recently, most recent first.
+8. **Open**: open a project file (`.mg`) that is not in the list.
+9. **Project card**: click it to open the project.
 
 ## Start a new project
 

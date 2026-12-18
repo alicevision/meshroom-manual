@@ -61,7 +61,7 @@ Meshroom then thinks they are computed somewhere else.
 
 1. Open the menu at the top right of the Graph Editor.
 2. Click **Clear Pending Status**.
-3. If nodes are still locked, click **Force Unlock Nodes**.
+3. If nodes are still locked, select them and click **Unlock Selected Node**.
 4. Compute again.
 
 If it still does not work, right-click the node that stopped and select **Delete Data**.

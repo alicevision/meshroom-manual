@@ -30,8 +30,13 @@ To learn how nodes work, see {doc}`nodes`.
   Double-click the node to show its result in the Image Viewer or the 3D Viewer.
 - A **comment icon** means the node has a comment.
   Hover it to read the comment.
-- A **flask icon** means the node is in beta version.
-  A **badge icon** means the node comes from a user plugin, not maintained by the Meshroom team.
+- An orange title with a **flask icon** means the node is in beta version.
+  A dark red title with a **badge icon** means the node comes from a user plugin, not maintained by the Meshroom team.
+
+  ```{image} /images/user-guide/graph-beta-user.png
+  :alt: A beta node with an orange title and a user node with a dark red title
+  ```
+
 - Hover the bottom of a node and click the arrow to show or hide its settings as pins.
 
 ### Select nodes
@@ -74,6 +79,7 @@ Type a few letters to search for a node by name.
 ::::
 
 The **Pipelines** category adds all the nodes of a pipeline at once.
+The pipelines are grouped by category, as on the home page.
 
 You can also drag and drop images or a project file onto the Graph Editor.
 
@@ -88,6 +94,7 @@ Right-click a node to open its menu.
 | Entry | Action |
 |---|---|
 | Compute, Submit | Compute the node, or send it to a render farm. Other entries appear while it is computing: Stop, Cancel, Interrupt Job, Retry Error Tasks. |
+| Unlock Node | Unlock a node that stays locked, for example after a crash. |
 | Open Folder | Open the folder of the node results. |
 | Cut, Copy, Paste Node(s) | Use the clipboard. |
 | Disconnect Node(s) | Remove all the edges of the selected nodes. |
@@ -133,7 +140,8 @@ The toolbar is at the bottom left of the Graph Editor.
 The menu at the top right of the Graph Editor has more options:
 
 - **Refresh Nodes Status** reads the state of the nodes from the disk again.
-- **Clear Pending Status** and **Force Unlock Nodes** fix nodes that stay locked, for example after a crash.
+- **Clear Pending Status** and **Unlock Selected Node** fix nodes that stay locked, for example after a crash.
+  See {doc}`start`.
 - **Auto Layout Depth** and **Refresh Nodes Method** change how the graph is laid out and refreshed.
 
 ## Keyboard shortcuts

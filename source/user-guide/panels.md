@@ -29,6 +29,9 @@ Meshroom remembers the last layout when you close it.
 
 ## Menus
 
+Plugins can add their own menus between **Process** and **Help**.
+To write one, see {doc}`/developer-guide/menus`.
+
 ::::{tab-set}
 
 :::{tab-item} File
@@ -39,7 +42,7 @@ Meshroom remembers the last layout when you close it.
 | Entry | Action |
 |---|---|
 | New | Create an empty project. |
-| New Pipeline | Create a new project from a pipeline. |
+| New Pipeline | Create a new project from a pipeline. The pipelines are grouped by category. |
 | Open, Open Recent | Open a project file. |
 | Save, Save As... | Save the project. |
 | Save New Version | Save the project under a new name with an increased number, for example `scene.mg` becomes `scene1.mg`, then `scene2.mg`. |

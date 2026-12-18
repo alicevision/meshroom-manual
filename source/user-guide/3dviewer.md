@@ -2,6 +2,10 @@
 
 The 3D Viewer shows the 3D results of the project: cameras, point clouds and meshes.
 
+```{image} /images/user-guide/viewer3d.png
+:alt: 3D Viewer with a textured mesh, its point cloud and the cameras around it
+```
+
 To load the result of a node, double-click the node in the Graph Editor.
 For example, double-click `StructureFromMotion` to see the cameras and the sparse point cloud, or `Texturing` to see the textured mesh.
 

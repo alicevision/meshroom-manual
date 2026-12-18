@@ -1,6 +1,6 @@
 # Plugins
 
-A plugin adds nodes, pipelines or render farm submitters to Meshroom.
+A plugin adds nodes, pipelines, menus or render farm submitters to Meshroom.
 
 Meshroom comes with two plugins:
 
@@ -13,7 +13,7 @@ They are not included in Meshroom because they are large and have their own requ
 
 ## Plugin Manager
 
-Click the puzzle button at the top right of the main window to open the Plugin Manager.
+Click the puzzle button at the top right of the main window, or **Plugin Manager** on the home page, to open the Plugin Manager.
 
 ```{image} /images/user-guide/plugin-manager.png
 :alt: Plugin Manager with the details of the mrSegmentation plugin
@@ -117,7 +117,7 @@ Download them and install them from a folder, as described above.
 | Plugin | What it adds |
 |---|---|
 | [mrGSplat](https://github.com/meshroomHub/mrGSplat) | Gaussian splatting from a photogrammetry reconstruction. |
-| [mrRomatch](https://github.com/meshroomHub/mrRomatch) | RoMa dense feature matching. Needed by the **Camera Tracking Roma** pipeline. |
+| [mrRomatch](https://github.com/meshroomHub/mrRomatch) | RoMa dense feature matching. |
 | [mrIntrinsicImageDecomposition](https://github.com/meshroomHub/mrIntrinsicImageDecomposition) | Depth, normal and material estimation from images (MoGe, Depth Anything, Depth Pro). Needed by the **Camera Tracking Depth** pipeline. |
 | [mrBlenderSfmRenderer](https://github.com/meshroomHub/mrBlenderSfmRenderer) | `ScenePreview`: renders the reconstruction with Blender. Used by the camera tracking pipelines. |
 | [mrDenseMotion](https://github.com/meshroomHub/mrDenseMotion) | Optical flow estimation. |

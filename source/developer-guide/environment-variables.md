@@ -46,6 +46,8 @@ Run `Meshroom --env-help` to list the Meshroom variables with their default valu
 | `MESHROOM_THUMBNAIL_DIR` | Folder where the thumbnails of the images are stored. |
 | `MESHROOM_MAX_THUMBNAILS_ON_DISK` | Maximum number of thumbnails kept on disk. |
 | `MESHROOM_USE_SEQUENCE_PLAYER` | Show the Sequence Player in the Image Viewer. Default: on. |
+| `MESHROOM_CHECK_NEW_RELEASE` | Check on GitHub at startup if a newer version of Meshroom is available. Default: on. Set it to `0` to turn it off. |
+| `MESHROOM_BUSYINDICATOR_SHADER` | File name of the compiled shader (`.qsb`) that draws the busy indicator, in `meshroom/ui/qml/Controls/shaders/`. |
 | `MESHROOM_USE_8BIT_VIEWER` | Use an 8-bit Image Viewer instead of the default floating-point one. |
 
 ## AliceVision
